@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runs/
+eval/runs/
+eval/cache/
+eval/run.log
+.pytest_cache/
+.DS_Store

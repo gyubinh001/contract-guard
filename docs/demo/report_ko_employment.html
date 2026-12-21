@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Guard — ko_employment_contract.txt</title>
+<style>
+ :root{--bg:#f5f7fb;--ink:#101828;--mut:#667085;--line:#e4e7ec;--card:#ffffff;--red:#d92d20;--amber:#dc6803;--green:#079455;--blue:#2e5bff}
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;line-height:1.5}
+ .wrap{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em} .sub{color:var(--mut);font-size:13.5px;margin:0}
+ .badge{display:inline-block;background:#101828;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin-right:6px}
+ .chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+ .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:128px}
+ .chip b{display:block;font-size:22px;letter-spacing:-.02em} .chip span{color:var(--mut);font-size:12px}
+ .chip.good b{color:var(--green)} .chip.bad b{color:var(--red)}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+ @media(max-width:960px){.grid{grid-template-columns:1fr}}
+ .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ .panel h2{font-size:15px;margin:0 0 12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+ .contract{white-space:pre-wrap;font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:13.2px;line-height:1.85}
+ mark.hl-high{background:#fee4e2;border-bottom:2px solid var(--red);padding:1px 0}
+ mark.hl-medium{background:#fef0c7;border-bottom:2px solid var(--amber);padding:1px 0}
+ mark.hl-low{background:#dcfae6;border-bottom:2px solid var(--green);padding:1px 0}
+ .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+ .card.risk-high{border-left-color:var(--red)} .card.risk-medium{border-left-color:var(--amber)} .card.risk-low{border-left-color:var(--green)}
+ .card.blocked{border-left-color:#98a2b3;opacity:.94}
+ .card header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+ .num{background:#101828;color:#fff;border-radius:999px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+ .clause{font-weight:700;font-size:15px} .risk{font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid currentColor;border-radius:6px;padding:1px 6px;color:var(--mut)}
+ .risk-high .risk{color:var(--red)} .risk-medium .risk{color:var(--amber)} .risk-low .risk{color:var(--green)} .blocked .risk{color:#667085}
+ .rtype{color:var(--mut);font-size:12px;margin-left:auto}
+ blockquote{margin:8px 0;padding:8px 12px;background:#f9fafb;border-left:3px solid var(--line);font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:13px;border-radius:0 8px 8px 0}
+ .ko{margin:8px 0 2px;font-size:14px} .en{margin:2px 0 8px;color:var(--mut);font-size:12.5px}
+ .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+ .checks span{font-size:11px;border-radius:999px;padding:2px 8px;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+ .checks span.fixed{background:#eef4ff;color:#2e5bff;border-color:#c7d7fe}
+ .trail{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap} .step{font-size:10.5px;border-radius:5px;padding:2px 6px;background:#f2f4f7;color:#475467;font-family:ui-monospace,Menlo,monospace}
+ .step.verified{background:#ecfdf3;color:#067647} .step.needs_repair{background:#fef3f2;color:#b42318}
+ ul.reasons{margin:6px 0;padding-left:18px;font-size:12.5px;color:#b42318}
+ .blocked .trail{margin-top:6px}
+ .foot{color:var(--mut);font-size:12px;margin-top:24px}
+</style></head><body><div class="wrap">
+<div class="top">
+ <div><div><span class="badge">Contract Guard</span><span class="badge" style="background:#2e5bff">Future AGI Hacks · Track 05</span></div>
+ <h1>Citation-verified contract review</h1>
+ <p class="sub">ko_employment_contract.txt · employment contract · ko · gemini-3.5-flash-lite scanner · Future AGI <code>ai-evaluation</code> faithfulness judge (gemini-3.5-flash-lite)</p></div>
+ <p class="sub">generated 2026-12-21T11:37:18+00:00</p>
+</div>
+<div class="chips">
+ <div class="chip good"><b>5</b><span>verified warnings</span></div>
+ <div class="chip bad"><b>0</b><span>claims blocked by verifier</span></div>
+ <div class="chip"><b>0</b><span>repaired after eval feedback</span></div>
+ <div class="chip"><b>1.0</b><span>mean faithfulness (verified)</span></div>
+ <div class="chip"><b>1.0</b><span>min faithfulness (verified)</span></div>
+ <div class="chip"><b>5</b><span>raw scanner candidates</span></div>
+</div>
+<div class="grid">
+ <section class="panel"><h2>Contract — verified quotes highlighted</h2><div class="contract">근로계약서
+
+○ 사용자(회사): (주)한빛물류
+○ 근로자: 홍길동
+○ 계약기간: 2027년 1월 1일부터 2027년 12월 31일까지
+
+제1조(목적) 이 계약은 사용자와 근로자가 근로관계를 체결함에 있어 필요한 사항을 정함을 목적으로 한다.
+제2조(업무) 근로자는 사용자가 지정하는 물류 운영 및 고객 지원 업무에 종사한다.
+제3조(임금) ① 사용자는 근로자에게 월 2,800,000원의 급여를 매월 25일에 지급한다. ② <mark class='hl-high' title="제3조 · Unilateral Wage Reduction">사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.</mark>
+제4조(근로시간) 근로자의 소정근로시간은 1일 8시간, 주 5일로 한다.
+제5조(위약금) <mark class='hl-high' title="제5조 · Penalty Stipulation">근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.</mark>
+제6조(경업금지) <mark class='hl-high' title="제6조 · Penalty Stipulation">근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.</mark>
+제7조(해고) <mark class='hl-high' title="제7조 · Unfair Dismissal">사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.</mark>
+제8조(연차 유급휴가) <mark class='hl-high' title="제8조 · Denial of Annual Leave Allowance">연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.</mark>
+제9조(퇴직금) 퇴직금은 근로기준법에 따라 1년 이상 계속 근무한 경우에 지급한다.
+제10조(기타) 이 계약에 정하지 않은 사항은 관련 법령 및 취업규칙에 따른다.
+</div></section>
+ <div>
+  <section class="panel" style="margin-bottom:14px"><h2>Verified warnings — every quote, statute and explanation checked</h2>
+   
+        <article class="card risk-high">
+          <header><span class="num">1</span><span class="clause">제3조</span>
+            <span class="risk">HIGH</span><span class="rtype">Unilateral Wage Reduction</span></header>
+          <blockquote>사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.</blockquote>
+          <p class="ko">근로기준법 제15조에 따르면 이 법에서 정하는 기준에 미치지 못하는 근로조건을 정한 근로계약은 그 부분에 한정하여 무효로 한다.</p>
+          <p class="en">According to Article 15 of the Labor Standards Act, employment contracts that set working conditions falling short of the standards set by this Act shall be null and void to that extent.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-15</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">2</span><span class="clause">제5조</span>
+            <span class="risk">HIGH</span><span class="rtype">Penalty Stipulation</span></header>
+          <blockquote>근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.</blockquote>
+          <p class="ko">근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.</p>
+          <p class="en">According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-20</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">3</span><span class="clause">제6조</span>
+            <span class="risk">HIGH</span><span class="rtype">Penalty Stipulation</span></header>
+          <blockquote>근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.</blockquote>
+          <p class="ko">근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.</p>
+          <p class="en">According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-20</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">4</span><span class="clause">제7조</span>
+            <span class="risk">HIGH</span><span class="rtype">Unfair Dismissal</span></header>
+          <blockquote>사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.</blockquote>
+          <p class="ko">근로기준법 제23조에 따르면 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다.</p>
+          <p class="en">According to Article 23 of the Labor Standards Act, an employer shall not dismiss, lay off, suspend, transfer, reduce wages, or take any other punitive action against a worker without justifiable reasons.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-23</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">5</span><span class="clause">제8조</span>
+            <span class="risk">HIGH</span><span class="rtype">Denial of Annual Leave Allowance</span></header>
+          <blockquote>연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.</blockquote>
+          <p class="ko">근로기준법 제60조에 따르면 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 제1항·제2항 및 제4항에 따른 휴가는 1년간 행사하지 아니하면 소멸된다. 다만, 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니하다.</p>
+          <p class="en">According to Article 60 of the Labor Standards Act, an employer shall grant paid leave pursuant to paragraphs (1) through (4) at the time requested by the worker. Leave pursuant to paragraphs (1), (2), and (4) shall be extinguished if not used for one year, provided that this shall not apply where it is not used due to reasons attributable to the employer.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-60</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+  </section>
+  <section class="panel"><h2>Blocked by the verifier — never shown as findings</h2>
+   <p class="sub">Nothing was blocked in this run.</p>
+  </section>
+ </div>
+</div>
+
+<p class="foot">Contract Guard는 법률 자문이 아닙니다. 인용 검증 결과는 검토 보조 자료이며, 실제 분쟁 전에는 변호사·노동청·주택임대차 상담 등 전문가 확인이 필요합니다.</p>
+</div></body></html>

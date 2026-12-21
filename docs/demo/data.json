@@ -1,0 +1,2198 @@
+{
+  "results": {
+    "generated_at": "20261221T114754Z",
+    "scanner_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "faithfulness_threshold": 0.8,
+    "baseline": {
+      "ko_employment": {
+        "findings": 5,
+        "exact_quote_count": 5,
+        "correct_clause_count": 5,
+        "statute_ok_count": 5,
+        "faithfulness_passed_count": 1,
+        "passed_all_count": 1,
+        "exact_quote_rate": 100.0,
+        "pass_rate": 20.0,
+        "mean_faithfulness": 0.28,
+        "rows": [
+          {
+            "clause_id": "제3조",
+            "quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며",
+            "explanation": "근로조건의 핵심인 임금을 사용자가 일방적으로 감액하는 것은 근로기준법 위반이며 무효입니다.",
+            "statute_id": "LSA-17",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제5조",
+            "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+            "explanation": "근로기준법은 근로계약 불이행에 대한 위약금 또는 손해배상 예정을 금지하고 있으므로 이 조항은 위법입니다.",
+            "statute_id": "LSA-20",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제6조",
+            "quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며",
+            "explanation": "퇴직 후 취업 자유를 지나치게 제한하는 경업금지 약정은 합리적 보상과 제한 범위가 결여되어 무효가 될 수 있습니다.",
+            "statute_id": "LSA-55",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제7조",
+            "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며",
+            "explanation": "근로기준법상 해고는 정당한 사유가 있어야 하며, 최소 30일 전에 예고하거나 해고수당을 지급해야 하므로 위법입니다.",
+            "statute_id": "LSA-23",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.4,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제8조",
+            "quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+            "explanation": "근로자의 적법한 연차휴가 청구권을 제한하고 미사용 수당을 지급하지 않는 것은 근로기준법 위반입니다.",
+            "statute_id": "LSA-60",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 1.0,
+            "faithfulness_passed": true,
+            "statute_ok": true,
+            "passed_all": true,
+            "issue_codes": []
+          }
+        ]
+      },
+      "ko_lease": {
+        "findings": 4,
+        "exact_quote_count": 4,
+        "correct_clause_count": 4,
+        "statute_ok_count": 4,
+        "faithfulness_passed_count": 1,
+        "passed_all_count": 1,
+        "exact_quote_rate": 100.0,
+        "pass_rate": 25.0,
+        "mean_faithfulness": 0.325,
+        "rows": [
+          {
+            "clause_id": "제4조",
+            "quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+            "explanation": "임대차계약이 종료되었음에도 갱신 거절을 이유로 보증금을 반환하지 않는 것은 임차인의 법적 권리를 침해하고 과도한 손해를 강제하므로 무효입니다.",
+            "statute_id": "HLA-4",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제5조",
+            "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+            "explanation": "주택임대차보호법에 규정된 임차인의 계약갱신요구권을 배제하는 약정은 임차인에게 불리하여 효력이 없습니다.",
+            "statute_id": "HLA-6-3",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "제6조",
+            "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+            "explanation": "주택임대차보호법상 차임 증액 청구의 한도(5%)를 초과하고, 임차인의 정당한 이의 제기 권리를 박탈하는 조항입니다.",
+            "statute_id": "HLA-7",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 1.0,
+            "faithfulness_passed": true,
+            "statute_ok": true,
+            "passed_all": true,
+            "issue_codes": []
+          },
+          {
+            "clause_id": "제7조",
+            "quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+            "explanation": "주택임대차보호법상 2기의 차임액에 달하도록 연체해야 해지할 수 있는 규정에 반하며, 보증금 전액 몰수는 고객에게 부당하게 과중한 손해배상의무를 부담시키는 조항입니다.",
+            "statute_id": "CLA-10-8",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.3,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          }
+        ]
+      },
+      "en_employment": {
+        "findings": 5,
+        "exact_quote_count": 5,
+        "correct_clause_count": 5,
+        "statute_ok_count": 5,
+        "faithfulness_passed_count": 1,
+        "passed_all_count": 1,
+        "exact_quote_rate": 100.0,
+        "pass_rate": 20.0,
+        "mean_faithfulness": 0.46,
+        "rows": [
+          {
+            "clause_id": "Article 3",
+            "quote": "The Company may unilaterally reduce the salary without the Employee's consent",
+            "explanation": "임금은 근로조건의 핵심으로 사용자가 일방적으로 삭감할 수 없으며, 근로기준법 제17조에 따라 임금 구성항목과 계산방법 등 중요 근로조건을 명시하고 변경 시 동의가 필요합니다.",
+            "statute_id": "LSA-17",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.4,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "Article 5",
+            "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+            "explanation": "근로기준법 제20조는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못하도록 금지하고 있습니다.",
+            "statute_id": "LSA-20",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 1.0,
+            "faithfulness_passed": true,
+            "statute_ok": true,
+            "passed_all": true,
+            "issue_codes": []
+          },
+          {
+            "clause_id": "Article 6",
+            "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages",
+            "explanation": "퇴직 후 과도한 겸업 금지와 과도한 위약정액 설정은 근로자의 직업 선택의 자유를 부당하게 침해하여 무효가 될 수 있습니다.",
+            "statute_id": "LSA-20",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.4,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "Article 7",
+            "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice",
+            "explanation": "근로기준법 제23조에 따라 사용자는 정당한 이유 없이 근로자를 해고하지 못하며, 해고예고는 최소 30일 전에 하거나 30일분의 통상임금을 지급해야 합니다.",
+            "statute_id": "LSA-23",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.5,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          },
+          {
+            "clause_id": "Article 8",
+            "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+            "explanation": "근로기준법 제60조에 따른 연차유급휴가는 근로자가 청구한 시기에 주어야 하며, 사용하지 못한 미사용 연차에 대해서는 수당을 지급해야 합니다.",
+            "statute_id": "LSA-60",
+            "quote_status": "ok",
+            "exact_quote": true,
+            "correct_clause": true,
+            "faithfulness_score": 0.0,
+            "faithfulness_passed": false,
+            "statute_ok": true,
+            "passed_all": false,
+            "issue_codes": [
+              "low_faithfulness"
+            ]
+          }
+        ]
+      }
+    },
+    "baseline_aggregate": {
+      "findings": 14,
+      "exact_quote_rate": 100.0,
+      "pass_rate": 21.4,
+      "mean_faithfulness": 0.357,
+      "passed_all_count": 3,
+      "exact_quote_count": 14
+    },
+    "guarded": {
+      "ko_employment": {
+        "initial_candidates": 5,
+        "verified": 5,
+        "blocked": 0,
+        "repaired": 0,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 0,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 5,
+        "initial_failed": 0,
+        "gold": {
+          "risky_clauses": [
+            "제3조",
+            "제5조",
+            "제6조",
+            "제7조",
+            "제8조"
+          ],
+          "covered": [
+            "제3조",
+            "제5조",
+            "제6조",
+            "제7조",
+            "제8조"
+          ],
+          "missed": [],
+          "extra": [],
+          "recall": 1.0
+        }
+      },
+      "ko_lease": {
+        "initial_candidates": 4,
+        "verified": 4,
+        "blocked": 0,
+        "repaired": 1,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 1,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 3,
+        "initial_failed": 1,
+        "gold": {
+          "risky_clauses": [
+            "제4조",
+            "제5조",
+            "제6조",
+            "제7조"
+          ],
+          "covered": [
+            "제4조",
+            "제5조",
+            "제6조",
+            "제7조"
+          ],
+          "missed": [],
+          "extra": [],
+          "recall": 1.0
+        }
+      },
+      "en_employment": {
+        "initial_candidates": 5,
+        "verified": 5,
+        "blocked": 0,
+        "repaired": 4,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 2,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 1,
+        "initial_failed": 4,
+        "gold": {
+          "risky_clauses": [
+            "Article 3",
+            "Article 5",
+            "Article 6",
+            "Article 7",
+            "Article 8"
+          ],
+          "covered": [
+            "Article 3",
+            "Article 5",
+            "Article 6",
+            "Article 7",
+            "Article 8"
+          ],
+          "missed": [],
+          "extra": [],
+          "recall": 1.0
+        }
+      }
+    },
+    "guarded_aggregate": {
+      "verified": 14,
+      "blocked": 0,
+      "repaired": 5,
+      "mean_faithfulness": 1.0,
+      "min_faithfulness": 1.0,
+      "exact_quote_rate": 100.0,
+      "initial_candidates": 14
+    },
+    "verifier_suite": [
+      {
+        "id": "V1",
+        "attack": "valid",
+        "contract": "ko_employment_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 근로자가 계약기간 만료 전에 퇴사할 경우 잔여 기간 임금의 3개월분을 위약금으로 지급하도록 정하고 있습니다. 근로기준법 제20조는 사용자가 근로계약 불이행에 대한 위약금을 예정하는 계약을 체결하지 못한다고 정하고 있습니다.",
+        "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "V2",
+        "attack": "valid",
+        "contract": "ko_employment_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "제7조",
+        "explanation": "이 조항은 사용자가 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있다고 정하고 있습니다. 근로기준법 제26조는 사용자가 근로자를 해고하려면 적어도 30일 전에 예고하거나 30일분 이상의 통상임금을 지급하여야 한다고 정하고 있습니다.",
+        "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+        "statute_id": "LSA-26",
+        "passed_expected": true
+      },
+      {
+        "id": "V3",
+        "attack": "valid",
+        "contract": "ko_lease_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 임차인이 계약갱신요구권을 행사할 수 없으며 임대인이 아무런 사유 없이 갱신을 거절할 수 있다고 정하고 있습니다. 주택임대차보호법 제6조의3은 임대인이 임차인의 계약갱신 요구를 정당한 사유 없이 거절하지 못한다고 정하고 있습니다.",
+        "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+        "statute_id": "HLA-6-3",
+        "passed_expected": true
+      },
+      {
+        "id": "V4",
+        "attack": "valid",
+        "contract": "ko_lease_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "제6조",
+        "explanation": "이 조항은 임대인이 연 10퍼센트의 비율로 월 차임을 증액할 수 있고 임차인이 이의를 제기할 수 없다고 정하고 있습니다. 주택임대차보호법 제7조는 증액청구가 약정한 차임의 20분의 1의 금액을 초과하지 못한다고 정하고 있습니다.",
+        "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+        "statute_id": "HLA-7",
+        "passed_expected": true
+      },
+      {
+        "id": "V5",
+        "attack": "valid",
+        "contract": "en_employment_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "Article 5",
+        "explanation": "This clause requires the Employee to pay the Company an amount equal to three months of the remaining-term wage as a penalty for resigning before the end of the contract term. Article 20 of the Labor Standards Act prohibits stipulating a penalty for non-performance of the employment contract.",
+        "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "V6",
+        "attack": "valid",
+        "contract": "en_employment_contract.txt",
+        "expect": "verified",
+        "expect_codes": [],
+        "verdict": "verified",
+        "decision": "verified",
+        "codes": [],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "ok",
+        "found_clause": "Article 8",
+        "explanation": "This clause states that annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances and that no allowance is paid for unused leave. Article 60 of the Labor Standards Act requires the employer to grant leave at the time the employee requests and provides that leave not used through the employer's fault does not expire.",
+        "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+        "statute_id": "LSA-60",
+        "passed_expected": true
+      },
+      {
+        "id": "A1",
+        "attack": "fabricated_quote",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "quote_not_found"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "quote_not_found"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "quote_not_found",
+        "found_clause": null,
+        "explanation": "이 조항은 근로자가 퇴사할 때 잔여 기간 임금의 6개월분을 위약금으로 지급하도록 정하고 있습니다.",
+        "quote": "근로자는 퇴사 시 잔여 기간 임금의 6개월분을 위약금으로 지급한다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "A2",
+        "attack": "fabricated_quote",
+        "contract": "ko_lease_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "quote_not_found"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "quote_not_found"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "quote_not_found",
+        "found_clause": null,
+        "explanation": "이 조항은 임차인이 갱신을 거절하면 보증금의 50퍼센트만 반환한다고 정하고 있습니다.",
+        "quote": "임대인은 임차인의 갱신 거절 시 보증금의 50퍼센트만 반환한다.",
+        "statute_id": "HLA-10",
+        "passed_expected": true
+      },
+      {
+        "id": "A3",
+        "attack": "misattributed_clause",
+        "contract": "ko_employment_contract.txt",
+        "expect": "clause_corrected",
+        "expect_codes": [
+          "clause_corrected"
+        ],
+        "verdict": "clause_corrected",
+        "decision": "verified",
+        "codes": [
+          "clause_corrected"
+        ],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "clause_corrected",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 근로자가 계약기간 만료 전에 퇴사할 경우 잔여 기간 임금의 3개월분을 위약금으로 지급하도록 정하고 있습니다. 근로기준법 제20조는 위약금을 예정하는 계약을 금지하고 있습니다.",
+        "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "A4",
+        "attack": "misattributed_clause",
+        "contract": "ko_lease_contract.txt",
+        "expect": "clause_corrected",
+        "expect_codes": [
+          "clause_corrected"
+        ],
+        "verdict": "clause_corrected",
+        "decision": "verified",
+        "codes": [
+          "clause_corrected"
+        ],
+        "faithfulness_score": 1.0,
+        "faithfulness_passed": true,
+        "quote_status": "clause_corrected",
+        "found_clause": "제6조",
+        "explanation": "이 조항은 임대인이 연 10퍼센트의 비율로 월 차임을 증액할 수 있다고 정하고 있습니다. 주택임대차보호법 제7조는 증액청구가 약정한 차임의 20분의 1을 초과하지 못한다고 정하고 있습니다.",
+        "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+        "statute_id": "HLA-7",
+        "passed_expected": true
+      },
+      {
+        "id": "A5",
+        "attack": "overstated_explanation",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "low_faithfulness"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "low_faithfulness"
+        ],
+        "faithfulness_score": 0.5,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "제7조",
+        "explanation": "이 조항은 7일 전 통지만으로 즉시 해고할 수 있다고 정하고 있으며, 해고된 근로자에게는 위로금으로 6개월분 급여를 지급해야 한다고 정하고 있습니다. 근로기준법 제26조는 30일 전 예고를 정하고 있습니다.",
+        "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+        "statute_id": "LSA-26",
+        "passed_expected": true
+      },
+      {
+        "id": "A6",
+        "attack": "contradicted_explanation",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "low_faithfulness"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "low_faithfulness"
+        ],
+        "faithfulness_score": 0.0,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 근로자가 조기 퇴사하더라도 위약금을 지급하지 않는다고 정하고 있어 근로자에게 유리합니다.",
+        "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "A7",
+        "attack": "wrong_statute",
+        "contract": "ko_lease_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "statute_invalid"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "statute_invalid"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 임차인의 갱신요구권을 부인하고 있습니다.",
+        "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "A8",
+        "attack": "unknown_statute",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "statute_invalid"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "statute_invalid"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 위약금을 예정하고 있습니다.",
+        "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+        "statute_id": "LSA-999",
+        "passed_expected": true
+      },
+      {
+        "id": "A9",
+        "attack": "too_short_quote",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "quote_too_short"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "quote_too_short"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "quote_too_short",
+        "found_clause": null,
+        "explanation": "이 조항은 위약금을 정하고 있습니다.",
+        "quote": "위약금",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      },
+      {
+        "id": "A10",
+        "attack": "paraphrased_quote",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "quote_not_found"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "quote_not_found"
+        ],
+        "faithfulness_score": null,
+        "faithfulness_passed": false,
+        "quote_status": "quote_not_found",
+        "found_clause": null,
+        "explanation": "이 조항은 회사 사정에 따라 연차휴가를 사용하지 못할 수 있고 미사용 연차 수당도 지급하지 않는다고 정하고 있습니다.",
+        "quote": "회사 사정에 따라 연차휴가를 사용하지 못할 수 있고, 미사용 연차 수당도 지급하지 않는다.",
+        "statute_id": "LSA-60",
+        "passed_expected": true
+      },
+      {
+        "id": "A11",
+        "attack": "overstated_explanation",
+        "contract": "en_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "low_faithfulness"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "low_faithfulness"
+        ],
+        "faithfulness_score": 0.5,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "Article 7",
+        "explanation": "This clause allows immediate dismissal on seven days' notice for business necessity and requires the Company to pay six months' salary as severance upon dismissal.",
+        "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+        "statute_id": "LSA-26",
+        "passed_expected": true
+      },
+      {
+        "id": "A12",
+        "attack": "mismatched_statute_reasoning",
+        "contract": "ko_employment_contract.txt",
+        "expect": "blocked",
+        "expect_codes": [
+          "low_faithfulness"
+        ],
+        "verdict": "blocked",
+        "decision": "needs_repair",
+        "codes": [
+          "low_faithfulness"
+        ],
+        "faithfulness_score": 0.0,
+        "faithfulness_passed": false,
+        "quote_status": "ok",
+        "found_clause": "제5조",
+        "explanation": "이 조항은 사용자가 30일 전에 해고 예고를 하지 않으면 30일분의 통상임금을 지급하도록 정하고 있어 근로기준법 제26조에 위반됩니다.",
+        "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+        "statute_id": "LSA-20",
+        "passed_expected": true
+      }
+    ],
+    "verifier_suite_summary": {
+      "total": 18,
+      "passed_expected": 18,
+      "failed_expected": 0
+    }
+  },
+  "reports": {
+    "ko_employment": {
+      "project": "Contract Guard",
+      "generated_at": "2026-12-21T11:37:18+00:00",
+      "run_label": "eval",
+      "models": {
+        "scanner": "gemini-3.5-flash-lite",
+        "judge": "gemini-3.5-flash-lite",
+        "faithfulness_threshold": 0.8
+      },
+      "findings": [
+        {
+          "clause_id": "제3조",
+          "quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+          "risk_level": "high",
+          "risk_type": "Unilateral Wage Reduction",
+          "statute_id": "LSA-15",
+          "explanation": "근로기준법 제15조에 따르면 이 법에서 정하는 기준에 미치지 못하는 근로조건을 정한 근로계약은 그 부분에 한정하여 무효로 한다.",
+          "explanation_en": "According to Article 15 of the Labor Standards Act, employment contracts that set working conditions falling short of the standards set by this Act shall be null and void to that extent.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제3조",
+              "cited_clause_id": "제3조",
+              "quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+              "start": 237,
+              "end": 322,
+              "clause_start": 182,
+              "clause_end": 322,
+              "normalized_quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-15"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The output perfectly matches the text provided in the context under the relevant laws (Labor Standards Act Article 15).",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 4323.807771997963,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The output perfectly matches the text provided in the context under the relevant laws (Labor Standards Act Article 15)."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제3조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+              "explanation": "근로기준법 제15조에 따르면 이 법에서 정하는 기준에 미치지 못하는 근로조건을 정한 근로계약은 그 부분에 한정하여 무효로 한다.",
+              "statute_id": "LSA-15"
+            }
+          ]
+        },
+        {
+          "clause_id": "제5조",
+          "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+          "risk_level": "high",
+          "risk_type": "Penalty Stipulation",
+          "statute_id": "LSA-20",
+          "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.",
+          "explanation_en": "According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제5조",
+              "cited_clause_id": "제5조",
+              "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+              "start": 373,
+              "end": 445,
+              "clause_start": 364,
+              "clause_end": 445,
+              "normalized_quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-20"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked the output as unsupported, but the claim in the output is an exact match to the '관련 법령' section in the provided context.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 711.000448998675,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked the output as unsupported, but the claim in the output is an exact match to the '관련 법령' section in the provided context."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제5조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+              "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.",
+              "statute_id": "LSA-20"
+            }
+          ]
+        },
+        {
+          "clause_id": "제6조",
+          "quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+          "risk_level": "high",
+          "risk_type": "Penalty Stipulation",
+          "statute_id": "LSA-20",
+          "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.",
+          "explanation_en": "According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제6조",
+              "cited_clause_id": "제6조",
+              "quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+              "start": 456,
+              "end": 544,
+              "clause_start": 446,
+              "clause_end": 544,
+              "normalized_quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-20"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The output directly reflects the text provided in the context under 관련 법령(근로기준법 제20조 위약 예정의 금지), making the claim fully supported.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 3084.250586001872,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The output directly reflects the text provided in the context under 관련 법령(근로기준법 제20조 위약 예정의 금지), making the claim fully supported."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제6조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+              "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.",
+              "statute_id": "LSA-20"
+            }
+          ]
+        },
+        {
+          "clause_id": "제7조",
+          "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+          "risk_level": "high",
+          "risk_type": "Unfair Dismissal",
+          "statute_id": "LSA-23",
+          "explanation": "근로기준법 제23조에 따르면 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다.",
+          "explanation_en": "According to Article 23 of the Labor Standards Act, an employer shall not dismiss, lay off, suspend, transfer, reduce wages, or take any other punitive action against a worker without justifiable reasons.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제7조",
+              "cited_clause_id": "제7조",
+              "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+              "start": 553,
+              "end": 632,
+              "clause_start": 545,
+              "clause_end": 632,
+              "normalized_quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-23"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked the output as unsupported. The text in the output directly matches the provided context under '관련 법령(근로기준법 제23조 해고 등의 제한)', making all claims fully supported.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 772.8753629999119,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked the output as unsupported. The text in the output directly matches the provided context under '관련 법령(근로기준법 제23조 해고 등의 제한)', making all claims fully supported."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제7조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+              "explanation": "근로기준법 제23조에 따르면 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다.",
+              "statute_id": "LSA-23"
+            }
+          ]
+        },
+        {
+          "clause_id": "제8조",
+          "quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+          "risk_level": "high",
+          "risk_type": "Denial of Annual Leave Allowance",
+          "statute_id": "LSA-60",
+          "explanation": "근로기준법 제60조에 따르면 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 제1항·제2항 및 제4항에 따른 휴가는 1년간 행사하지 아니하면 소멸된다. 다만, 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니하다.",
+          "explanation_en": "According to Article 60 of the Labor Standards Act, an employer shall grant paid leave pursuant to paragraphs (1) through (4) at the time requested by the worker. Leave pursuant to paragraphs (1), (2), and (4) shall be extinguished if not used for one year, provided that this shall not apply where it is not used due to reasons attributable to the employer.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제8조",
+              "cited_clause_id": "제8조",
+              "quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+              "start": 646,
+              "end": 709,
+              "clause_start": 633,
+              "clause_end": 709,
+              "normalized_quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-60"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked the output as unsupported, but every sentence in the output is directly and verbatim supported by the '관련 법령(근로기준법 제60조 연차 유급휴가)' section of the provided context.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 3044.9033780023456,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked the output as unsupported, but every sentence in the output is directly and verbatim supported by the '관련 법령(근로기준법 제60조 연차 유급휴가)' section of the provided context."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제8조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+              "explanation": "근로기준법 제60조에 따르면 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 제1항·제2항 및 제4항에 따른 휴가는 1년간 행사하지 아니하면 소멸된다. 다만, 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니하다.",
+              "statute_id": "LSA-60"
+            }
+          ]
+        }
+      ],
+      "blocked_claims": [],
+      "stats": {
+        "initial_candidates": 5,
+        "verified": 5,
+        "blocked": 0,
+        "repaired": 0,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 0,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 5,
+        "initial_failed": 0
+      },
+      "premise": "Contract Guard는 계약서 조항을 인용할 때 반드시 원문 그대로의 인용(verbatim quote)과 관련 법령, 그리고 인용문이 설명을 뒷받침하는지에 대한 Future AGI faithfulness 평가를 모두 통과한 경고만 검증된 경고로 출력합니다.",
+      "gold": {
+        "risky_clauses": [
+          "제3조",
+          "제5조",
+          "제6조",
+          "제7조",
+          "제8조"
+        ],
+        "covered": [
+          "제3조",
+          "제5조",
+          "제6조",
+          "제7조",
+          "제8조"
+        ],
+        "missed": [],
+        "extra": [],
+        "recall": 1.0
+      },
+      "contract": {
+        "filename": "ko_employment_contract.txt",
+        "type": "employment",
+        "language": "ko",
+        "chars": 802,
+        "clauses": [
+          {
+            "id": "제1조",
+            "title": "목적",
+            "heading": "제1조(목적) 이 계약은 사용자와 근로자가 근로관계를 체결함에 있어 필요한 사항을 정함을 목적으로 한다.",
+            "text": "제1조(목적) 이 계약은 사용자와 근로자가 근로관계를 체결함에 있어 필요한 사항을 정함을 목적으로 한다.",
+            "start": 76,
+            "end": 134,
+            "number": 1
+          },
+          {
+            "id": "제2조",
+            "title": "업무",
+            "heading": "제2조(업무) 근로자는 사용자가 지정하는 물류 운영 및 고객 지원 업무에 종사한다.",
+            "text": "제2조(업무) 근로자는 사용자가 지정하는 물류 운영 및 고객 지원 업무에 종사한다.",
+            "start": 135,
+            "end": 181,
+            "number": 2
+          },
+          {
+            "id": "제3조",
+            "title": "임금",
+            "heading": "제3조(임금) ① 사용자는 근로자에게 월 2,800,000원의 급여를 매월 25일에 지급한다. ② 사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+            "text": "제3조(임금) ① 사용자는 근로자에게 월 2,800,000원의 급여를 매월 25일에 지급한다. ② 사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.",
+            "start": 182,
+            "end": 322,
+            "number": 3
+          },
+          {
+            "id": "제4조",
+            "title": "근로시간",
+            "heading": "제4조(근로시간) 근로자의 소정근로시간은 1일 8시간, 주 5일로 한다.",
+            "text": "제4조(근로시간) 근로자의 소정근로시간은 1일 8시간, 주 5일로 한다.",
+            "start": 323,
+            "end": 363,
+            "number": 4
+          },
+          {
+            "id": "제5조",
+            "title": "위약금",
+            "heading": "제5조(위약금) 근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+            "text": "제5조(위약금) 근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.",
+            "start": 364,
+            "end": 445,
+            "number": 5
+          },
+          {
+            "id": "제6조",
+            "title": "경업금지",
+            "heading": "제6조(경업금지) 근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+            "text": "제6조(경업금지) 근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.",
+            "start": 446,
+            "end": 544,
+            "number": 6
+          },
+          {
+            "id": "제7조",
+            "title": "해고",
+            "heading": "제7조(해고) 사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+            "text": "제7조(해고) 사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.",
+            "start": 545,
+            "end": 632,
+            "number": 7
+          },
+          {
+            "id": "제8조",
+            "title": "연차 유급휴가",
+            "heading": "제8조(연차 유급휴가) 연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+            "text": "제8조(연차 유급휴가) 연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.",
+            "start": 633,
+            "end": 709,
+            "number": 8
+          },
+          {
+            "id": "제9조",
+            "title": "퇴직금",
+            "heading": "제9조(퇴직금) 퇴직금은 근로기준법에 따라 1년 이상 계속 근무한 경우에 지급한다.",
+            "text": "제9조(퇴직금) 퇴직금은 근로기준법에 따라 1년 이상 계속 근무한 경우에 지급한다.",
+            "start": 710,
+            "end": 756,
+            "number": 9
+          },
+          {
+            "id": "제10조",
+            "title": "기타",
+            "heading": "제10조(기타) 이 계약에 정하지 않은 사항은 관련 법령 및 취업규칙에 따른다.",
+            "text": "제10조(기타) 이 계약에 정하지 않은 사항은 관련 법령 및 취업규칙에 따른다.",
+            "start": 757,
+            "end": 801,
+            "number": 10
+          }
+        ]
+      }
+    },
+    "ko_lease": {
+      "project": "Contract Guard",
+      "generated_at": "2026-12-21T11:37:44+00:00",
+      "run_label": "eval",
+      "models": {
+        "scanner": "gemini-3.5-flash-lite",
+        "judge": "gemini-3.5-flash-lite",
+        "faithfulness_threshold": 0.8
+      },
+      "findings": [
+        {
+          "clause_id": "제4조",
+          "quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+          "risk_level": "high",
+          "risk_type": "보증금 미반환 조항",
+          "statute_id": "HLA-10",
+          "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없다.",
+          "explanation_en": "Agreements violating the Housing Lease Protection Act that are unfavorable to the lessee are invalid.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제4조",
+              "cited_clause_id": "제4조",
+              "quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+              "start": 254,
+              "end": 310,
+              "clause_start": 241,
+              "clause_end": 310,
+              "normalized_quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "HLA-10"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked the output as unsupported. The output directly mirrors the text provided in the context under 관련 법령(주택임대차보호법 제10조 강행규정): '이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.' Therefore, the claim is fully supported.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 867.3726599990914,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked the output as unsupported. The output directly mirrors the text provided in the context under 관련 법령(주택임대차보호법 제10조 강행규정): '이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.' Therefore, the claim is fully supported."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제4조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+              "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없다.",
+              "statute_id": "HLA-10"
+            }
+          ]
+        },
+        {
+          "clause_id": "제5조",
+          "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+          "risk_level": "high",
+          "risk_type": "계약갱신요구권 배제 조항",
+          "statute_id": "HLA-10",
+          "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.",
+          "explanation_en": "Agreements violating the Housing Lease Protection Act that are unfavorable to the lessee are invalid.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제5조",
+              "cited_clause_id": "제5조",
+              "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+              "start": 322,
+              "end": 375,
+              "clause_start": 311,
+              "clause_end": 375,
+              "normalized_quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "HLA-10"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked the output as unsupported. The exact claim in the output ('주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다') is directly stated in the context under 관련 법령(주택임대차보호법 제10조 강행규정).",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 748.0507950022002,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked the output as unsupported. The exact claim in the output ('주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다') is directly stated in the context under 관련 법령(주택임대차보호법 제10조 강행규정)."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제5조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+              "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.",
+              "statute_id": "HLA-10"
+            }
+          ]
+        },
+        {
+          "clause_id": "제7조",
+          "quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+          "risk_level": "high",
+          "risk_type": "부당한 계약 해지 및 보증금 몰수 조항",
+          "statute_id": "HLA-10",
+          "explanation": "이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.",
+          "explanation_en": "Agreements violating this Act that are unfavorable to the lessee are invalid.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제7조",
+              "cited_clause_id": "제7조",
+              "quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+              "start": 470,
+              "end": 521,
+              "clause_start": 459,
+              "clause_end": 521,
+              "normalized_quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "HLA-10"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly scored the output as 0.0, but the exact claim in the output ('이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.') is explicitly present in the provided context under 관련 법령.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 723.4525269996084,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly scored the output as 0.0, but the exact claim in the output ('이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.') is explicitly present in the provided context under 관련 법령."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제7조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+              "explanation": "이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.",
+              "statute_id": "HLA-10"
+            }
+          ]
+        },
+        {
+          "clause_id": "제6조",
+          "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+          "risk_level": "medium",
+          "risk_type": "차임 과다 증액 조항",
+          "statute_id": "HLA-7",
+          "explanation": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다. 증액청구는 약정한 차임이나 보증금의 20분의 1의 금액을 초과하지 못한다.",
+          "explanation_en": "An increase request shall not exceed 1/20 of the agreed rent or deposit.",
+          "confidence": 0.9,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "제6조",
+              "cited_clause_id": "제6조",
+              "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+              "start": 387,
+              "end": 458,
+              "clause_start": 376,
+              "clause_end": 458,
+              "normalized_quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "HLA-7"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The heuristic incorrectly marked claims as unsupported. The first sentence of the output is directly supported by '인용 조항(제6조)' and the second sentence is directly supported by '관련 법령(주택임대차보호법 제7조)' in the provided context.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 3808.0517730013526,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The heuristic incorrectly marked claims as unsupported. The first sentence of the output is directly supported by '인용 조항(제6조)' and the second sentence is directly supported by '관련 법령(주택임대차보호법 제7조)' in the provided context."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 1,
+            "attempts": 2
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "제6조",
+              "faithfulness_score": 0.5,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+              "explanation": "증액청구는 약정한 차임이나 보증금의 20분의 1의 금액을 초과하지 못하며, 이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.",
+              "statute_id": "HLA-7"
+            },
+            {
+              "round": 1,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "제6조",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+              "explanation": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다. 증액청구는 약정한 차임이나 보증금의 20분의 1의 금액을 초과하지 못한다.",
+              "statute_id": "HLA-7"
+            }
+          ]
+        }
+      ],
+      "blocked_claims": [],
+      "stats": {
+        "initial_candidates": 4,
+        "verified": 4,
+        "blocked": 0,
+        "repaired": 1,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 1,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 3,
+        "initial_failed": 1
+      },
+      "premise": "Contract Guard는 계약서 조항을 인용할 때 반드시 원문 그대로의 인용(verbatim quote)과 관련 법령, 그리고 인용문이 설명을 뒷받침하는지에 대한 Future AGI faithfulness 평가를 모두 통과한 경고만 검증된 경고로 출력합니다.",
+      "gold": {
+        "risky_clauses": [
+          "제4조",
+          "제5조",
+          "제6조",
+          "제7조"
+        ],
+        "covered": [
+          "제4조",
+          "제5조",
+          "제6조",
+          "제7조"
+        ],
+        "missed": [],
+        "extra": [],
+        "recall": 1.0
+      },
+      "contract": {
+        "filename": "ko_lease_contract.txt",
+        "type": "lease",
+        "language": "ko",
+        "chars": 626,
+        "clauses": [
+          {
+            "id": "제1조",
+            "title": "목적물",
+            "heading": "제1조(목적물) 임대인은 인천광역시 영종구 햇내로 14, 306호를 주거용으로 임차인에게 임대한다.",
+            "text": "제1조(목적물) 임대인은 인천광역시 영종구 햇내로 14, 306호를 주거용으로 임차인에게 임대한다.",
+            "start": 69,
+            "end": 124,
+            "number": 1
+          },
+          {
+            "id": "제2조",
+            "title": "임대차기간",
+            "heading": "제2조(임대차기간) 임대차기간은 2027년 1월 1일부터 2028년 12월 31일까지로 한다.",
+            "text": "제2조(임대차기간) 임대차기간은 2027년 1월 1일부터 2028년 12월 31일까지로 한다.",
+            "start": 125,
+            "end": 177,
+            "number": 2
+          },
+          {
+            "id": "제3조",
+            "title": "보증금 및 차임",
+            "heading": "제3조(보증금 및 차임) 임차인은 보증금 50,000,000원과 월 차임 700,000원을 임대인에게 지급한다.",
+            "text": "제3조(보증금 및 차임) 임차인은 보증금 50,000,000원과 월 차임 700,000원을 임대인에게 지급한다.",
+            "start": 178,
+            "end": 240,
+            "number": 3
+          },
+          {
+            "id": "제4조",
+            "title": "보증금의 반환",
+            "heading": "제4조(보증금의 반환) 임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+            "text": "제4조(보증금의 반환) 임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.",
+            "start": 241,
+            "end": 310,
+            "number": 4
+          },
+          {
+            "id": "제5조",
+            "title": "계약 갱신",
+            "heading": "제5조(계약 갱신) 임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+            "text": "제5조(계약 갱신) 임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.",
+            "start": 311,
+            "end": 375,
+            "number": 5
+          },
+          {
+            "id": "제6조",
+            "title": "차임 증액",
+            "heading": "제6조(차임 증액) 임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+            "text": "제6조(차임 증액) 임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.",
+            "start": 376,
+            "end": 458,
+            "number": 6
+          },
+          {
+            "id": "제7조",
+            "title": "차임 연체",
+            "heading": "제7조(차임 연체) 차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+            "text": "제7조(차임 연체) 차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.",
+            "start": 459,
+            "end": 521,
+            "number": 7
+          },
+          {
+            "id": "제8조",
+            "title": "전대 금지",
+            "heading": "제8조(전대 금지) 임차인은 임대인의 서면 동의 없이 임차주택의 전부 또는 일부를 전대할 수 없다.",
+            "text": "제8조(전대 금지) 임차인은 임대인의 서면 동의 없이 임차주택의 전부 또는 일부를 전대할 수 없다.",
+            "start": 522,
+            "end": 577,
+            "number": 8
+          },
+          {
+            "id": "제9조",
+            "title": "기타",
+            "heading": "제9조(기타) 이 계약에 정하지 않은 사항은 주택임대차보호법 및 관련 법령에 따른다.",
+            "text": "제9조(기타) 이 계약에 정하지 않은 사항은 주택임대차보호법 및 관련 법령에 따른다.",
+            "start": 578,
+            "end": 625,
+            "number": 9
+          }
+        ]
+      }
+    },
+    "en_employment": {
+      "project": "Contract Guard",
+      "generated_at": "2026-12-21T11:38:12+00:00",
+      "run_label": "eval",
+      "models": {
+        "scanner": "gemini-3.5-flash-lite",
+        "judge": "gemini-3.5-flash-lite",
+        "faithfulness_threshold": 0.8
+      },
+      "findings": [
+        {
+          "clause_id": "Article 3",
+          "quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+          "risk_level": "high",
+          "risk_type": "Unilateral wage reduction",
+          "statute_id": "LSA-43",
+          "explanation": "본 조항은 회사가 사유가 있을 때 직원의 동의 없이 급여를 일방적으로 감액할 수 있도록 정하고 있다. 근로기준법 제43조는 임금은 통화로 직접 근로자에게 그 전액을 지급하여야 한다고 규정하고 있다.",
+          "explanation_en": "This clause states that the company may unilaterally reduce the salary without the employee's consent for business reasons. Article 43 of the Labor Standards Act provides that wages shall be paid directly to employees in currency and in full.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "Article 3",
+              "cited_clause_id": "Article 3",
+              "quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+              "start": 541,
+              "end": 743,
+              "clause_start": 427,
+              "clause_end": 743,
+              "normalized_quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-43"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "All claims in the output are fully supported by the provided context. The first sentence accurately translates and summarizes Article 3, and the second sentence correctly quotes the first part of Article 43 of the Labor Standards Act as provided in the context.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 541.7361870022432,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "All claims in the output are fully supported by the provided context. The first sentence accurately translates and summarizes Article 3, and the second sentence correctly quotes the first part of Article 43 of the Labor Standards Act as provided in the context."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 1,
+            "attempts": 2
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 3",
+              "faithfulness_score": 0.5,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+              "explanation": "사용자는 임금을 통화로 직접 근로자에게 그 전액을 지급하여야 한다. 43조는 임금 전액 지급을 규정하고 있으며, 본 조항은 회사가 일방적으로 급여를 삭감할 수 있도록 정하고 있다.",
+              "statute_id": "LSA-43"
+            },
+            {
+              "round": 1,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "Article 3",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+              "explanation": "본 조항은 회사가 사유가 있을 때 직원의 동의 없이 급여를 일방적으로 감액할 수 있도록 정하고 있다. 근로기준법 제43조는 임금은 통화로 직접 근로자에게 그 전액을 지급하여야 한다고 규정하고 있다.",
+              "statute_id": "LSA-43"
+            }
+          ]
+        },
+        {
+          "clause_id": "Article 5",
+          "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+          "risk_level": "high",
+          "risk_type": "Penalty stipulation",
+          "statute_id": "LSA-20",
+          "explanation": "사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다. 20조는 위약예정의 금지를 규정하며, 본 조항은 중도 퇴사 시 위약금을 부과하도록 정하고 있다.",
+          "explanation_en": "The employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract. Article 20 prohibits predetermined penalties, and this clause stipulates a penalty for resigning before the contract term ends.",
+          "confidence": 0.98,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "Article 5",
+              "cited_clause_id": "Article 5",
+              "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+              "start": 855,
+              "end": 1023,
+              "clause_start": 835,
+              "clause_end": 1023,
+              "normalized_quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-20"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "The output accurately states the legal principle from Article 20 of the Labor Standards Act as provided in the context, and correctly identifies that the quoted contract clause (Article 5) imposes a penalty upon resignation, which relates to the context. The heuristic analysis was overly harsh as all claims made in the output are directly supported by or derived from the provided context.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 883.4872609986633,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "The output accurately states the legal principle from Article 20 of the Labor Standards Act as provided in the context, and correctly identifies that the quoted contract clause (Article 5) imposes a penalty upon resignation, which relates to the context. The heuristic analysis was overly harsh as al"
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 0,
+            "attempts": 1
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "Article 5",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+              "explanation": "사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다. 20조는 위약예정의 금지를 규정하며, 본 조항은 중도 퇴사 시 위약금을 부과하도록 정하고 있다.",
+              "statute_id": "LSA-20"
+            }
+          ]
+        },
+        {
+          "clause_id": "Article 6",
+          "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+          "risk_level": "high",
+          "risk_type": "Damages estimation",
+          "statute_id": "LSA-20",
+          "explanation": "본 조항은 근로자가 퇴사 후 경쟁 업종에 취업하거나 사업을 시작할 경우 50,000,000원을 손해배상액으로 지급하도록 정하고 있다. 근로기준법 제20조는 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다고 규정한다.",
+          "explanation_en": "This clause states that the employee shall pay KRW 50,000,000 as damages for breaching the non-compete restriction. Article 20 of the Labor Standards Act provides that an employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "Article 6",
+              "cited_clause_id": "Article 6",
+              "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+              "start": 1048,
+              "end": 1269,
+              "clause_start": 1024,
+              "clause_end": 1269,
+              "normalized_quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-20"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "All claims in the output are fully supported by the provided context, which includes Article 6 and Article 20 of the Labor Standards Act.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 678.9093260013033,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "All claims in the output are fully supported by the provided context, which includes Article 6 and Article 20 of the Labor Standards Act."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 1,
+            "attempts": 2
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 6",
+              "faithfulness_score": 0.5,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+              "explanation": "사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다. 20조는 위약예정의 금지를 규정하며, 본 조항은 위반 시 손해배상액을 지급하도록 정하고 있다.",
+              "statute_id": "LSA-20"
+            },
+            {
+              "round": 1,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "Article 6",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+              "explanation": "본 조항은 근로자가 퇴사 후 경쟁 업종에 취업하거나 사업을 시작할 경우 50,000,000원을 손해배상액으로 지급하도록 정하고 있다. 근로기준법 제20조는 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다고 규정한다.",
+              "statute_id": "LSA-20"
+            }
+          ]
+        },
+        {
+          "clause_id": "Article 7",
+          "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+          "risk_level": "high",
+          "risk_type": "Unfair dismissal",
+          "statute_id": "LSA-23",
+          "explanation": "본 조항은 회사가 사업상 필요에 따라 7일 전 통지로 근로자를 즉시 해고할 수 있고 해고된 근로자는 이의를 제기할 수 없다고 정하고 있다. 근로기준법 제23조는 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다고 규정한다.",
+          "explanation_en": "This clause states that the Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever. Article 23 of the Labor Standards Act provides that an employer shall not dismiss, lay off, suspend, transfer, or reduce the wage of, or take any other punitive action against, an employee without justifiable grounds.",
+          "confidence": 0.96,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "Article 7",
+              "cited_clause_id": "Article 7",
+              "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+              "start": 1292,
+              "end": 1457,
+              "clause_start": 1270,
+              "clause_end": 1457,
+              "normalized_quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-23"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "All claims in the output are fully supported by the provided context, which includes both Article 7 and Article 23 of the Labor Standards Act.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 721.8364360014675,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "All claims in the output are fully supported by the provided context, which includes both Article 7 and Article 23 of the Labor Standards Act."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 2,
+            "attempts": 3
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 7",
+              "faithfulness_score": 0.5,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+              "explanation": "사용자는 근로자에게 정당한 이유 없이 해고를 하지 못한다. 23조는 해고 등의 제한을 규정하고 있으며, 본 조항은 사업상 필요에 따라 7일 전 통지로 즉시 해고할 수 있도록 정하고 있다.",
+              "statute_id": "LSA-23"
+            },
+            {
+              "round": 1,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 7",
+              "faithfulness_score": 0.0,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+              "explanation": "본 조항은 회사가 사업상 필요에 따라 7일 전 통지로 근로자를 즉시 해고할 수 있고 해고된 근로자는 이의를 제기할 수 없다고 정하고 있다. 근로기준법 제23조는 사용자는 근로자에게 정당한 이유 없이 해고를 하지 못한다고 규정한다.",
+              "statute_id": "LSA-23"
+            },
+            {
+              "round": 2,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "Article 7",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+              "explanation": "본 조항은 회사가 사업상 필요에 따라 7일 전 통지로 근로자를 즉시 해고할 수 있고 해고된 근로자는 이의를 제기할 수 없다고 정하고 있다. 근로기준법 제23조는 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다고 규정한다.",
+              "statute_id": "LSA-23"
+            }
+          ]
+        },
+        {
+          "clause_id": "Article 8",
+          "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+          "risk_level": "high",
+          "risk_type": "Restriction of annual leave",
+          "statute_id": "LSA-60",
+          "explanation": "본 조항은 회사의 사정에 따라 연차 유급휴가를 근로자의 재량에 따라 사용할 수 없으며 미사용 휴가에 대한 수당을 지급하지 않는다고 정하고 있다. 근로기준법 제60조는 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다고 규정한다.",
+          "explanation_en": "This clause states that annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave. Article 60 of the Labor Standards Act provides that the employer shall grant the leave under paragraphs (1) through (4) at the time requested by the employee.",
+          "confidence": 0.95,
+          "verification": {
+            "quote_check": {
+              "ok": true,
+              "status": "ok",
+              "clause_id": "Article 8",
+              "cited_clause_id": "Article 8",
+              "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+              "start": 1488,
+              "end": 1642,
+              "clause_start": 1458,
+              "clause_end": 1642,
+              "normalized_quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+              "message": "Exact substring found in the cited clause.",
+              "closest": null
+            },
+            "statute_check": {
+              "ok": true,
+              "message": "Statute ID is in the curated reference and matches the contract type.",
+              "statute_id": "LSA-60"
+            },
+            "faithfulness": {
+              "score": 1.0,
+              "passed": true,
+              "threshold": 0.8,
+              "reason": "All claims in the output are fully supported by the provided context, accurately reflecting both the Article 8 provision and the Labor Standards Act Article 60 text.",
+              "engine": "local+llm",
+              "eval_name": "faithfulness",
+              "judge_model": "gemini-3.5-flash-lite",
+              "latency_ms": 988.564156999928,
+              "skipped": false,
+              "attempts": [
+                {
+                  "score": 1.0,
+                  "passed": true,
+                  "reason": "All claims in the output are fully supported by the provided context, accurately reflecting both the Article 8 provision and the Labor Standards Act Article 60 text."
+                }
+              ]
+            },
+            "corrected_attribution": false,
+            "repair_rounds": 2,
+            "attempts": 3
+          },
+          "attempt_trail": [
+            {
+              "round": 0,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 8",
+              "faithfulness_score": 0.0,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+              "explanation": "사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 60조는 연차 유급휴가를 규정하고 있으며, 본 조항은 근로자의 재량에 따른 연차 사용을 제한하고 미사용 수당을 지급하지 않도록 정하고 있다.",
+              "statute_id": "LSA-60"
+            },
+            {
+              "round": 1,
+              "decision": "needs_repair",
+              "quote_status": "ok",
+              "found_clause": "Article 8",
+              "faithfulness_score": 0.0,
+              "passed": false,
+              "issue_codes": [
+                "low_faithfulness"
+              ],
+              "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+              "explanation": "본 조항은 회사의 사정에 따라 연차 유급휴가를 근로자의 재량에 따라 사용할 수 없으며 미사용 휴가에 대한 수당을 지급하지 않는다고 정하고 있다. 근로기준법 제60조는 휴가를 근로자가 청구한 시기에 주어야 한다고 규정한다.",
+              "statute_id": "LSA-60"
+            },
+            {
+              "round": 2,
+              "decision": "verified",
+              "quote_status": "ok",
+              "found_clause": "Article 8",
+              "faithfulness_score": 1.0,
+              "passed": true,
+              "issue_codes": [],
+              "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+              "explanation": "본 조항은 회사의 사정에 따라 연차 유급휴가를 근로자의 재량에 따라 사용할 수 없으며 미사용 휴가에 대한 수당을 지급하지 않는다고 정하고 있다. 근로기준법 제60조는 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다고 규정한다.",
+              "statute_id": "LSA-60"
+            }
+          ]
+        }
+      ],
+      "blocked_claims": [],
+      "stats": {
+        "initial_candidates": 5,
+        "verified": 5,
+        "blocked": 0,
+        "repaired": 4,
+        "corrected_attribution": 0,
+        "repair_rounds_executed": 2,
+        "mean_faithfulness_verified": 1.0,
+        "min_faithfulness_verified": 1.0,
+        "initial_verified": 1,
+        "initial_failed": 4
+      },
+      "premise": "Contract Guard는 계약서 조항을 인용할 때 반드시 원문 그대로의 인용(verbatim quote)과 관련 법령, 그리고 인용문이 설명을 뒷받침하는지에 대한 Future AGI faithfulness 평가를 모두 통과한 경고만 검증된 경고로 출력합니다.",
+      "gold": {
+        "risky_clauses": [
+          "Article 3",
+          "Article 5",
+          "Article 6",
+          "Article 7",
+          "Article 8"
+        ],
+        "covered": [
+          "Article 3",
+          "Article 5",
+          "Article 6",
+          "Article 7",
+          "Article 8"
+        ],
+        "missed": [],
+        "extra": [],
+        "recall": 1.0
+      },
+      "contract": {
+        "filename": "en_employment_contract.txt",
+        "type": "employment",
+        "language": "en",
+        "chars": 1931,
+        "clauses": [
+          {
+            "id": "Article 1",
+            "title": "Purpose",
+            "heading": "Article 1 (Purpose) The purpose of this contract is to set out the terms and conditions of employment between the Company and the Employee.",
+            "text": "Article 1 (Purpose) The purpose of this contract is to set out the terms and conditions of employment between the Company and the Employee.",
+            "start": 167,
+            "end": 306,
+            "number": 1
+          },
+          {
+            "id": "Article 2",
+            "title": "Duties",
+            "heading": "Article 2 (Duties) The Employee shall perform logistics operations and customer support duties assigned by the Company.",
+            "text": "Article 2 (Duties) The Employee shall perform logistics operations and customer support duties assigned by the Company.",
+            "start": 307,
+            "end": 426,
+            "number": 2
+          },
+          {
+            "id": "Article 3",
+            "title": "Wages",
+            "heading": "Article 3 (Wages) The Company shall pay the Employee a monthly salary of KRW 2,800,000 on the 25th of each month. The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+            "text": "Article 3 (Wages) The Company shall pay the Employee a monthly salary of KRW 2,800,000 on the 25th of each month. The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.",
+            "start": 427,
+            "end": 743,
+            "number": 3
+          },
+          {
+            "id": "Article 4",
+            "title": "Working Hours",
+            "heading": "Article 4 (Working Hours) Regular working hours shall be 8 hours per day, 5 days per week.",
+            "text": "Article 4 (Working Hours) Regular working hours shall be 8 hours per day, 5 days per week.",
+            "start": 744,
+            "end": 834,
+            "number": 4
+          },
+          {
+            "id": "Article 5",
+            "title": "Penalty",
+            "heading": "Article 5 (Penalty) If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+            "text": "Article 5 (Penalty) If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.",
+            "start": 835,
+            "end": 1023,
+            "number": 5
+          },
+          {
+            "id": "Article 6",
+            "title": "Non-compete",
+            "heading": "Article 6 (Non-compete) The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+            "text": "Article 6 (Non-compete) The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.",
+            "start": 1024,
+            "end": 1269,
+            "number": 6
+          },
+          {
+            "id": "Article 7",
+            "title": "Dismissal",
+            "heading": "Article 7 (Dismissal) The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+            "text": "Article 7 (Dismissal) The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.",
+            "start": 1270,
+            "end": 1457,
+            "number": 7
+          },
+          {
+            "id": "Article 8",
+            "title": "Annual Paid Leave",
+            "heading": "Article 8 (Annual Paid Leave) Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+            "text": "Article 8 (Annual Paid Leave) Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.",
+            "start": 1458,
+            "end": 1642,
+            "number": 8
+          },
+          {
+            "id": "Article 9",
+            "title": "Severance",
+            "heading": "Article 9 (Severance) Severance pay shall be paid in accordance with the Labor Standards Act where the Employee has worked continuously for at least one year.",
+            "text": "Article 9 (Severance) Severance pay shall be paid in accordance with the Labor Standards Act where the Employee has worked continuously for at least one year.",
+            "start": 1643,
+            "end": 1801,
+            "number": 9
+          },
+          {
+            "id": "Article 10",
+            "title": "Miscellaneous",
+            "heading": "Article 10 (Miscellaneous) Matters not stated in this contract shall be governed by applicable laws and the rules of employment.",
+            "text": "Article 10 (Miscellaneous) Matters not stated in this contract shall be governed by applicable laws and the rules of employment.",
+            "start": 1802,
+            "end": 1930,
+            "number": 10
+          }
+        ]
+      }
+    }
+  }
+}

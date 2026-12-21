@@ -1,0 +1,17 @@
+{
+  "ko_employment_contract.txt": {
+    "contract_type": "employment",
+    "risky_clauses": ["제3조", "제5조", "제6조", "제7조", "제8조"],
+    "notes": "제3조는 ② 문장(동의 없는 일방 감액), 나머지는 조항 전체가 독소조항이다."
+  },
+  "ko_lease_contract.txt": {
+    "contract_type": "lease",
+    "risky_clauses": ["제4조", "제5조", "제6조", "제7조"],
+    "notes": "보증금 미반환, 갱신요구권 부인, 연 10% 증액, 1기 연체 즉시 해지·몰수."
+  },
+  "en_employment_contract.txt": {
+    "contract_type": "employment",
+    "risky_clauses": ["Article 3", "Article 5", "Article 6", "Article 7", "Article 8"],
+    "notes": "English version of the employment sample."
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Guard — Future AGI Hacks</title><style>
+body{margin:0;background:#0b1020;color:#e8ecf8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:44px 24px 70px}
+.eyebrow{color:#8fa0c8;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+h1{font-size:42px;letter-spacing:-.03em;margin:8px 0 10px} .lead{color:#b6c2e0;font-size:17px;max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+.stat{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:14px 16px} .stat b{display:block;font-size:28px} .stat span{color:#8fa0c8;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#131b33;border:1px solid #26314f;border-radius:14px;overflow:hidden}
+th,td{padding:11px 12px;border-bottom:1px solid #26314f;text-align:left;font-size:13.5px} th{color:#8fa0c8;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.good{color:#7ee2a8} .bad{color:#ff9b8a} .muted{color:#8fa0c8;font-size:12px}
+a{color:#cfe0ff} .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.box{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:18px} .box h3{margin:0 0 8px;font-size:16px} .box p{color:#b6c2e0;font-size:13.5px;margin:0 0 8px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">Future AGI Hacks 2026 · Track 05 · Research &amp; knowledge work</div>
+<h1>Contract Guard</h1>
+<p class="lead">A contract-clause agent that only warns you when its quote is an exact substring of the clause, its statute is from a curated reference, and a Future AGI <code>ai-evaluation</code> faithfulness judge scores its explanation as fully supported. Claims that fail are repaired and re-checked; anything still failing is blocked — never shown.</p>
+<div class="grid">
+ <div class="stat"><b>14</b><span>verified warnings · 3 contracts</span></div>
+ <div class="stat"><b>5</b><span>claims repaired after eval feedback</span></div>
+ <div class="stat"><b>18/18</b><span>red-team cases caught or corrected</span></div>
+ <div class="stat"><b>1.0</b><span>mean faithfulness (verified)</span></div>
+</div>
+<h3 style="margin:24px 0 8px">Live run results</h3>
+<table><thead><tr><th>Contract</th><th>Raw candidates</th><th>Verified</th><th>Repaired</th><th>Gold recall</th><th>Mean faithfulness</th><th>Artifacts</th></tr></thead><tbody><tr><td><b>ko_employment_contract.txt</b><br><span class='muted'>employment · ko</span></td><td>5</td><td class='good'>5</td><td>0</td><td>1.0</td><td>1.0</td><td class='links'><a href='report_ko_employment.html'>report</a> · <a href='trace_ko_employment.html'>trace</a></td></tr><tr><td><b>ko_lease_contract.txt</b><br><span class='muted'>lease · ko</span></td><td>4</td><td class='good'>4</td><td>1</td><td>1.0</td><td>1.0</td><td class='links'><a href='report_ko_lease.html'>report</a> · <a href='trace_ko_lease.html'>trace</a></td></tr><tr><td><b>en_employment_contract.txt</b><br><span class='muted'>employment · en</span></td><td>5</td><td class='good'>5</td><td>4</td><td>1.0</td><td>1.0</td><td class='links'><a href='report_en_employment.html'>report</a> · <a href='trace_en_employment.html'>trace</a></td></tr></tbody></table>
+<div class="cards">
+ <div class="box"><h3>Baseline vs Guarded</h3><p class="muted">Same 3 contracts, same verifier, same Future AGI judge</p>
+ <p>Baseline single-shot reviewer: 14 findings, exact-quote rate <b>100.0%</b>, pass rate under the verifier <b>21.4%</b>, mean faithfulness <b>0.357</b>.</p>
+ <p>Contract Guard: <b>14</b> verified warnings, <b>100%</b> exact quote &amp; curated statute, mean faithfulness <b>1.0</b>, <b>5</b> repaired after the eval showed the first explanation was not fully supported.</p>
+ <p><a href="baseline.html">Baseline findings, scored →</a></p></div>
+ <div class="box"><h3>Verifier red-team set</h3><p>18 cases: 6 valid findings, 2 misattributed quotes (auto-corrected), 2 fabricated + 1 paraphrased quote, 1 too-short quote, 2 wrong/unknown statutes, 2 overstated explanations, 1 contradicted claim, 1 mismatched-statute reasoning.</p>
+ <p><a href="verifier_suite.html">All 18 verifier verdicts →</a></p>
+ <p class="muted">Guarded runs blocked 0 claims because all 5 failures were successfully repaired in the loop; the red-team set shows the blocking path (10 blocked, 2 corrected).</p></div>
+</div>
+<p class="muted" style="margin-top:22px">Repo: <a href="https://github.com/gyubinh001/contract-guard">github.com/gyubinh001/contract-guard</a> · Agent: Future AGI <code>fi-instrumentation-otel</code> + <code>traceai-google-genai</code> + <code>ai-evaluation</code> · Not legal advice.</p>
+</div></body></html>

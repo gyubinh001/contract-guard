@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Guard — en_employment_contract.txt</title>
+<style>
+ :root{--bg:#f5f7fb;--ink:#101828;--mut:#667085;--line:#e4e7ec;--card:#ffffff;--red:#d92d20;--amber:#dc6803;--green:#079455;--blue:#2e5bff}
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;line-height:1.5}
+ .wrap{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em} .sub{color:var(--mut);font-size:13.5px;margin:0}
+ .badge{display:inline-block;background:#101828;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin-right:6px}
+ .chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+ .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:128px}
+ .chip b{display:block;font-size:22px;letter-spacing:-.02em} .chip span{color:var(--mut);font-size:12px}
+ .chip.good b{color:var(--green)} .chip.bad b{color:var(--red)}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+ @media(max-width:960px){.grid{grid-template-columns:1fr}}
+ .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ .panel h2{font-size:15px;margin:0 0 12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+ .contract{white-space:pre-wrap;font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:13.2px;line-height:1.85}
+ mark.hl-high{background:#fee4e2;border-bottom:2px solid var(--red);padding:1px 0}
+ mark.hl-medium{background:#fef0c7;border-bottom:2px solid var(--amber);padding:1px 0}
+ mark.hl-low{background:#dcfae6;border-bottom:2px solid var(--green);padding:1px 0}
+ .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+ .card.risk-high{border-left-color:var(--red)} .card.risk-medium{border-left-color:var(--amber)} .card.risk-low{border-left-color:var(--green)}
+ .card.blocked{border-left-color:#98a2b3;opacity:.94}
+ .card header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+ .num{background:#101828;color:#fff;border-radius:999px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+ .clause{font-weight:700;font-size:15px} .risk{font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid currentColor;border-radius:6px;padding:1px 6px;color:var(--mut)}
+ .risk-high .risk{color:var(--red)} .risk-medium .risk{color:var(--amber)} .risk-low .risk{color:var(--green)} .blocked .risk{color:#667085}
+ .rtype{color:var(--mut);font-size:12px;margin-left:auto}
+ blockquote{margin:8px 0;padding:8px 12px;background:#f9fafb;border-left:3px solid var(--line);font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:13px;border-radius:0 8px 8px 0}
+ .ko{margin:8px 0 2px;font-size:14px} .en{margin:2px 0 8px;color:var(--mut);font-size:12.5px}
+ .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+ .checks span{font-size:11px;border-radius:999px;padding:2px 8px;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+ .checks span.fixed{background:#eef4ff;color:#2e5bff;border-color:#c7d7fe}
+ .trail{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap} .step{font-size:10.5px;border-radius:5px;padding:2px 6px;background:#f2f4f7;color:#475467;font-family:ui-monospace,Menlo,monospace}
+ .step.verified{background:#ecfdf3;color:#067647} .step.needs_repair{background:#fef3f2;color:#b42318}
+ ul.reasons{margin:6px 0;padding-left:18px;font-size:12.5px;color:#b42318}
+ .blocked .trail{margin-top:6px}
+ .foot{color:var(--mut);font-size:12px;margin-top:24px}
+</style></head><body><div class="wrap">
+<div class="top">
+ <div><div><span class="badge">Contract Guard</span><span class="badge" style="background:#2e5bff">Future AGI Hacks · Track 05</span></div>
+ <h1>Citation-verified contract review</h1>
+ <p class="sub">en_employment_contract.txt · employment contract · en · gemini-3.5-flash-lite scanner · Future AGI <code>ai-evaluation</code> faithfulness judge (gemini-3.5-flash-lite)</p></div>
+ <p class="sub">generated 2026-12-21T11:38:12+00:00</p>
+</div>
+<div class="chips">
+ <div class="chip good"><b>5</b><span>verified warnings</span></div>
+ <div class="chip bad"><b>0</b><span>claims blocked by verifier</span></div>
+ <div class="chip"><b>4</b><span>repaired after eval feedback</span></div>
+ <div class="chip"><b>1.0</b><span>mean faithfulness (verified)</span></div>
+ <div class="chip"><b>1.0</b><span>min faithfulness (verified)</span></div>
+ <div class="chip"><b>5</b><span>raw scanner candidates</span></div>
+</div>
+<div class="grid">
+ <section class="panel"><h2>Contract — verified quotes highlighted</h2><div class="contract">EMPLOYMENT CONTRACT
+
+Employer: Hanbit Logistics Co., Ltd. (&quot;Company&quot;)
+Employee: Gildong Hong (&quot;Employee&quot;)
+Governing law: Labor Standards Act of the Republic of Korea
+
+Article 1 (Purpose) The purpose of this contract is to set out the terms and conditions of employment between the Company and the Employee.
+Article 2 (Duties) The Employee shall perform logistics operations and customer support duties assigned by the Company.
+Article 3 (Wages) The Company shall pay the Employee a monthly salary of KRW 2,800,000 on the 25th of each month. <mark class='hl-high' title="Article 3 · Unilateral wage reduction">The Company may unilaterally reduce the salary without the Employee&#x27;s consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.</mark>
+Article 4 (Working Hours) Regular working hours shall be 8 hours per day, 5 days per week.
+Article 5 (Penalty) <mark class='hl-high' title="Article 5 · Penalty stipulation">If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.</mark>
+Article 6 (Non-compete) <mark class='hl-high' title="Article 6 · Damages estimation">The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.</mark>
+Article 7 (Dismissal) <mark class='hl-high' title="Article 7 · Unfair dismissal">The Company may dismiss the Employee immediately for business necessity upon seven days&#x27; notice, and the dismissed Employee shall not raise any objection whatsoever.</mark>
+Article 8 (Annual Paid Leave) <mark class='hl-high' title="Article 8 · Restriction of annual leave">Annual paid leave may not be taken at the Employee&#x27;s discretion depending on the Company&#x27;s circumstances, and no allowance shall be paid for unused leave.</mark>
+Article 9 (Severance) Severance pay shall be paid in accordance with the Labor Standards Act where the Employee has worked continuously for at least one year.
+Article 10 (Miscellaneous) Matters not stated in this contract shall be governed by applicable laws and the rules of employment.
+</div></section>
+ <div>
+  <section class="panel" style="margin-bottom:14px"><h2>Verified warnings — every quote, statute and explanation checked</h2>
+   
+        <article class="card risk-high">
+          <header><span class="num">1</span><span class="clause">Article 3</span>
+            <span class="risk">HIGH</span><span class="rtype">Unilateral wage reduction</span></header>
+          <blockquote>The Company may unilaterally reduce the salary without the Employee&#x27;s consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.</blockquote>
+          <p class="ko">본 조항은 회사가 사유가 있을 때 직원의 동의 없이 급여를 일방적으로 감액할 수 있도록 정하고 있다. 근로기준법 제43조는 임금은 통화로 직접 근로자에게 그 전액을 지급하여야 한다고 규정하고 있다.</p>
+          <p class="en">This clause states that the company may unilaterally reduce the salary without the employee&#x27;s consent for business reasons. Article 43 of the Labor Standards Act provides that wages shall be paid directly to employees in currency and in full.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-43</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            <span class="fixed">↻ repaired in round 1</span>
+            
+          </div>
+          <div class="trail"><span class='step needs_repair'>scan: quote=ok · faith=0.5</span><span class='step verified'>repair 1: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">2</span><span class="clause">Article 5</span>
+            <span class="risk">HIGH</span><span class="rtype">Penalty stipulation</span></header>
+          <blockquote>If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.</blockquote>
+          <p class="ko">사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다. 20조는 위약예정의 금지를 규정하며, 본 조항은 중도 퇴사 시 위약금을 부과하도록 정하고 있다.</p>
+          <p class="en">The employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract. Article 20 prohibits predetermined penalties, and this clause stipulates a penalty for resigning before the contract term ends.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-20</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            
+            
+          </div>
+          <div class="trail"><span class='step verified'>scan: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">3</span><span class="clause">Article 6</span>
+            <span class="risk">HIGH</span><span class="rtype">Damages estimation</span></header>
+          <blockquote>The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.</blockquote>
+          <p class="ko">본 조항은 근로자가 퇴사 후 경쟁 업종에 취업하거나 사업을 시작할 경우 50,000,000원을 손해배상액으로 지급하도록 정하고 있다. 근로기준법 제20조는 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다고 규정한다.</p>
+          <p class="en">This clause states that the employee shall pay KRW 50,000,000 as damages for breaching the non-compete restriction. Article 20 of the Labor Standards Act provides that an employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-20</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            <span class="fixed">↻ repaired in round 1</span>
+            
+          </div>
+          <div class="trail"><span class='step needs_repair'>scan: quote=ok · faith=0.5</span><span class='step verified'>repair 1: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">4</span><span class="clause">Article 7</span>
+            <span class="risk">HIGH</span><span class="rtype">Unfair dismissal</span></header>
+          <blockquote>The Company may dismiss the Employee immediately for business necessity upon seven days&#x27; notice, and the dismissed Employee shall not raise any objection whatsoever.</blockquote>
+          <p class="ko">본 조항은 회사가 사업상 필요에 따라 7일 전 통지로 근로자를 즉시 해고할 수 있고 해고된 근로자는 이의를 제기할 수 없다고 정하고 있다. 근로기준법 제23조는 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다고 규정한다.</p>
+          <p class="en">This clause states that the Company may dismiss the Employee immediately for business necessity upon seven days&#x27; notice, and the dismissed Employee shall not raise any objection whatsoever. Article 23 of the Labor Standards Act provides that an employer shall not dismiss, lay off, suspend, transfer, or reduce the wage of, or take any other punitive action against, an employee without justifiable grounds.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-23</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            <span class="fixed">↻ repaired in round 2</span>
+            
+          </div>
+          <div class="trail"><span class='step needs_repair'>scan: quote=ok · faith=0.5</span><span class='step needs_repair'>repair 1: quote=ok · faith=0.0</span><span class='step verified'>repair 2: quote=ok · faith=1.0</span></div>
+        </article>
+        <article class="card risk-high">
+          <header><span class="num">5</span><span class="clause">Article 8</span>
+            <span class="risk">HIGH</span><span class="rtype">Restriction of annual leave</span></header>
+          <blockquote>Annual paid leave may not be taken at the Employee&#x27;s discretion depending on the Company&#x27;s circumstances, and no allowance shall be paid for unused leave.</blockquote>
+          <p class="ko">본 조항은 회사의 사정에 따라 연차 유급휴가를 근로자의 재량에 따라 사용할 수 없으며 미사용 휴가에 대한 수당을 지급하지 않는다고 정하고 있다. 근로기준법 제60조는 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다고 규정한다.</p>
+          <p class="en">This clause states that annual paid leave may not be taken at the Employee&#x27;s discretion depending on the Company&#x27;s circumstances, and no allowance shall be paid for unused leave. Article 60 of the Labor Standards Act provides that the employer shall grant the leave under paragraphs (1) through (4) at the time requested by the employee.</p>
+          <div class="checks">
+            <span class="ok">✓ exact quote <b>ok</b></span>
+            <span class="ok">✓ statute <b>LSA-60</b></span>
+            <span class="ok">✓ faithfulness <b>1.0</b> / threshold 0.8</span>
+            <span class="fixed">↻ repaired in round 2</span>
+            
+          </div>
+          <div class="trail"><span class='step needs_repair'>scan: quote=ok · faith=0.0</span><span class='step needs_repair'>repair 1: quote=ok · faith=0.0</span><span class='step verified'>repair 2: quote=ok · faith=1.0</span></div>
+        </article>
+  </section>
+  <section class="panel"><h2>Blocked by the verifier — never shown as findings</h2>
+   <p class="sub">Nothing was blocked in this run.</p>
+  </section>
+ </div>
+</div>
+
+<p class="foot">Contract Guard는 법률 자문이 아닙니다. 인용 검증 결과는 검토 보조 자료이며, 실제 분쟁 전에는 변호사·노동청·주택임대차 상담 등 전문가 확인이 필요합니다.</p>
+</div></body></html>
