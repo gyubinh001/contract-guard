@@ -70,8 +70,16 @@ class ReportTests(unittest.TestCase):
         self.assertIn("18 / 18", s)
 
     def test_index_has_video_and_verifier_links(self):
-        reports = [json.loads((ROOT / "eval" / "cache" / f"guarded_{slug}.json").read_text(encoding="utf-8"))["report"]
-                   for slug in ("ko_employment", "ko_lease", "en_employment")]
+        cache = [ROOT / "eval" / "cache" / f"guarded_{slug}.json"
+                 for slug in ("ko_employment", "ko_lease", "en_employment")]
+        if all(p.exists() for p in cache):
+            reports = [json.loads(p.read_text(encoding="utf-8"))["report"] for p in cache]
+        else:  # CI has no ignored eval/cache: build minimal report objects with the fields index uses
+            reports = [{
+                "contract": {"filename": f"{slug}_contract.txt", "type": "employment", "language": "ko"},
+                "stats": {"initial_candidates": 5, "verified": 5, "repaired": 0, "mean_faithfulness_verified": 1.0},
+                "gold": {"recall": 1.0},
+            } for slug in ("ko_employment", "ko_lease", "en_employment")]
         meta = {"verified": 14, "repaired": 5, "suite_ok": 18, "suite_total": 18, "mean_faithfulness": 1.0,
                 "baseline_findings": 14, "baseline_exact_rate": "100.0%", "baseline_pass_rate": "21.4%",
                 "baseline_mean_faithfulness": 0.357, "suite_blocked": 10, "suite_corrected": 2}
