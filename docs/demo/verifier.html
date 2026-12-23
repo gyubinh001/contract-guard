@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Guard — interactive verifier</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b33;--panel2:#0f1730;--line:#26314f;--ink:#e8ecf8;--mut:#8fa0c8;--blue:#4f7cff;--green:#2fbf71;--red:#ef6f5c;--amber:#f0b429;--soft:#cfe0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 70px}
+a{color:var(--soft)} h1{font-size:32px;letter-spacing:-.02em;margin:8px 0 8px} .lead{color:#b6c2e0;max-width:900px;font-size:15px}
+.note{color:var(--mut);font-size:12.5px} .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;border:1px solid currentColor;letter-spacing:.02em}
+.good{color:#7ee2a8}.bad{color:#ff9b8a}.warn{color:#ffd479}.muted{color:var(--mut)} .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.tab{background:var(--panel);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.tab.active{background:#2e5bff;border-color:#2e5bff;color:#fff;font-weight:700}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cases{max-height:640px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.case-btn{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);cursor:pointer;font-size:12.5px}
+.case-btn:hover{border-color:#4f7cff}.case-btn.active{outline:2px solid #4f7cff;background:#172247}
+.case-btn .id{font-weight:700;font-family:ui-monospace,Menlo,monospace;margin-right:5px}
+.case-btn .atk{color:var(--mut);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail h2{margin:0 0 4px;font-size:20px} .meta{color:var(--mut);font-size:12px;margin-bottom:10px}
+.quote{background:var(--panel2);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:13px;margin:8px 0;white-space:pre-wrap}
+.explain{font-size:13.5px;color:#d5dcf3;margin:8px 0}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:700px){.gates{grid-template-columns:1fr}}
+.gate{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-height:118px}
+.gate .head{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.gate b{display:block;font-size:13.5px;margin:4px 0 3px} .gate .msg{font-size:11.5px;color:#aabbdf;line-height:1.45;word-break:break-word}
+.verdict{border-radius:11px;padding:11px 14px;margin:12px 0;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.verdict.ok{border-color:#1f7a4b;background:#0e2a20;color:#8ff0b8}
+.verdict.blocked{border-color:#7a2f28;background:#2a1210;color:#ffb3a6}
+.verdict.corrected{border-color:#2e5bff;background:#111b45;color:#bcd0ff}
+.clausebox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;font-size:12.8px;line-height:1.8}
+mark.hit{background:#1f3a7a;color:#fff;border-bottom:2px solid var(--blue);padding:1px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button.act{background:#2e5bff;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
+button.alt{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;cursor:pointer}
+button.act:hover,button.alt:hover{filter:brightness(1.15)}
+textarea,select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;font-family:inherit}
+textarea{width:100%;min-height:92px;font-family:'Noto Sans KR',ui-monospace,Menlo,monospace;line-height:1.6}
+select{max-width:100%}
+label{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:12.5px;vertical-align:top} th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.hidden{display:none}
+.cg-nav{display:flex;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin:0 0 18px;font-size:13px;line-height:1.4}
+.cg-nav a{color:var(--soft);text-decoration:none} .cg-nav a:hover{text-decoration:underline}
+.cg-nav .brand{color:#fff;font-weight:700;margin-right:12px} .cg-nav .links{display:flex;gap:6px 14px;flex-wrap:wrap}
+.small{font-size:11.5px;color:var(--mut)} .kv{display:inline-block;margin-right:8px}
+</style></head><body><div class="wrap">
+<nav class='cg-nav'><a class='brand' href='index.html'>← Contract Guard</a><span class='links'><a href='index.html'>Index</a><a href='verifier_suite.html'>Red-team suite</a><a href='baseline.html'>Baseline</a><a href='https://youtu.be/aV0Q0Qz6iBk'>▶ Demo video</a><a href='https://github.com/gyubinh001/contract-guard'>GitHub</a></span></nav>
+<h1>Run the verifier yourself</h1>
+<p class="lead">This page runs Contract Guard's <b>deterministic gates live in your browser</b> — the exact-substring quote check with character offsets and the curated Korean statute check — on the real contracts and the 18-case red-team set. The <b>Future AGI <code>ai-evaluation</code> faithfulness score</b> needs the model, so the pages that show it are the scores <b>recorded by the real run</b> (2026-12-21, judge <code>gemini-3.5-flash-lite</code>, threshold 0.8).</p>
+<p class="note">No network calls, no API key, nothing is sent anywhere. For a live scored run: <code>python -m contract_guard serve</code> (needs a free <code>GEMINI_API_KEY</code>).</p>
+<div class="tabs">
+ <button class="tab active" data-tab="suite" onclick="showTab('suite')">1 · Red-team cases (18)</button>
+ <button class="tab" data-tab="findings" onclick="showTab('findings')">2 · Verified findings (14)</button>
+ <button class="tab" data-tab="own" onclick="showTab('own')">3 · Try your own quote</button>
+ <button class="alt" style="margin-left:auto" onclick="runAll()">Run all 18 live →</button>
+</div>
+
+<div id="suite-summary" class="panel" style="margin-bottom:14px"></div>
+
+<section id="tab-suite" class="layout">
+ <div class="panel"><div class="cases" id="suite-list"></div></div>
+ <div class="panel detail" id="suite-detail"></div>
+</section>
+
+<section id="tab-findings" class="layout hidden">
+ <div class="panel"><div class="cases" id="findings-list"></div></div>
+ <div class="panel detail" id="findings-detail"></div>
+</section>
+
+<section id="tab-own" class="panel hidden">
+ <div class="toolbar" style="margin-top:0">
+  <select id="own-contract" onchange="onContractChange()"></select>
+  <select id="own-clause" onchange="onClauseChange()"></select>
+  <select id="own-statute"></select>
+ </div>
+ <div class="toolbar">
+  <button class="alt" onclick="loadExact()">Load an exact quote from a verified finding</button>
+  <button class="alt" onclick="loadFake()">Fabricate / paraphrase it</button>
+  <button class="alt" onclick="document.getElementById('own-quote').value='위약금'">Too short (위약금)</button>
+ </div>
+ <label for="own-quote">Quote the agent claims is in the clause</label>
+ <textarea id="own-quote"></textarea>
+ <div class="toolbar"><button class="act" onclick="runOwn()">Run the deterministic gates</button></div>
+ <div id="own-result"></div>
+</section>
+
+<p class="small" style="margin-top:22px">Contract Guard is a review aid, not legal advice. The statute reference is a curated excerpt set (21 articles from 근로기준법 · 주택임대차보호법 · 상가건물 임대차보호법). Repo: <a href="https://github.com/gyubinh001/contract-guard">github.com/gyubinh001/contract-guard</a> · <a href="https://youtu.be/aV0Q0Qz6iBk">2:34 demo video</a>.</p>
+</div>
+<script id="cg-data" type="application/json">{"threshold": 0.8, "generated": "20261221T114754Z", "models": {"scanner": "gemini-3.5-flash-lite", "judge": "gemini-3.5-flash-lite"}, "contracts": {"ko_employment_contract.txt": {"filename": "ko_employment_contract.txt", "type": "employment", "language": "ko", "clauses": [{"id": "제1조", "title": "목적", "heading": "제1조(목적) 이 계약은 사용자와 근로자가 근로관계를 체결함에 있어 필요한 사항을 정함을 목적으로 한다.", "text": "제1조(목적) 이 계약은 사용자와 근로자가 근로관계를 체결함에 있어 필요한 사항을 정함을 목적으로 한다.", "start": 76, "end": 134, "number": 1}, {"id": "제2조", "title": "업무", "heading": "제2조(업무) 근로자는 사용자가 지정하는 물류 운영 및 고객 지원 업무에 종사한다.", "text": "제2조(업무) 근로자는 사용자가 지정하는 물류 운영 및 고객 지원 업무에 종사한다.", "start": 135, "end": 181, "number": 2}, {"id": "제3조", "title": "임금", "heading": "제3조(임금) ① 사용자는 근로자에게 월 2,800,000원의 급여를 매월 25일에 지급한다. ② 사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.", "text": "제3조(임금) ① 사용자는 근로자에게 월 2,800,000원의 급여를 매월 25일에 지급한다. ② 사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.", "start": 182, "end": 322, "number": 3}, {"id": "제4조", "title": "근로시간", "heading": "제4조(근로시간) 근로자의 소정근로시간은 1일 8시간, 주 5일로 한다.", "text": "제4조(근로시간) 근로자의 소정근로시간은 1일 8시간, 주 5일로 한다.", "start": 323, "end": 363, "number": 4}, {"id": "제5조", "title": "위약금", "heading": "제5조(위약금) 근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "text": "제5조(위약금) 근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "start": 364, "end": 445, "number": 5}, {"id": "제6조", "title": "경업금지", "heading": "제6조(경업금지) 근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.", "text": "제6조(경업금지) 근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.", "start": 446, "end": 544, "number": 6}, {"id": "제7조", "title": "해고", "heading": "제7조(해고) 사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.", "text": "제7조(해고) 사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.", "start": 545, "end": 632, "number": 7}, {"id": "제8조", "title": "연차 유급휴가", "heading": "제8조(연차 유급휴가) 연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.", "text": "제8조(연차 유급휴가) 연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.", "start": 633, "end": 709, "number": 8}, {"id": "제9조", "title": "퇴직금", "heading": "제9조(퇴직금) 퇴직금은 근로기준법에 따라 1년 이상 계속 근무한 경우에 지급한다.", "text": "제9조(퇴직금) 퇴직금은 근로기준법에 따라 1년 이상 계속 근무한 경우에 지급한다.", "start": 710, "end": 756, "number": 9}, {"id": "제10조", "title": "기타", "heading": "제10조(기타) 이 계약에 정하지 않은 사항은 관련 법령 및 취업규칙에 따른다.", "text": "제10조(기타) 이 계약에 정하지 않은 사항은 관련 법령 및 취업규칙에 따른다.", "start": 757, "end": 801, "number": 10}]}, "ko_lease_contract.txt": {"filename": "ko_lease_contract.txt", "type": "lease", "language": "ko", "clauses": [{"id": "제1조", "title": "목적물", "heading": "제1조(목적물) 임대인은 인천광역시 영종구 햇내로 14, 306호를 주거용으로 임차인에게 임대한다.", "text": "제1조(목적물) 임대인은 인천광역시 영종구 햇내로 14, 306호를 주거용으로 임차인에게 임대한다.", "start": 69, "end": 124, "number": 1}, {"id": "제2조", "title": "임대차기간", "heading": "제2조(임대차기간) 임대차기간은 2027년 1월 1일부터 2028년 12월 31일까지로 한다.", "text": "제2조(임대차기간) 임대차기간은 2027년 1월 1일부터 2028년 12월 31일까지로 한다.", "start": 125, "end": 177, "number": 2}, {"id": "제3조", "title": "보증금 및 차임", "heading": "제3조(보증금 및 차임) 임차인은 보증금 50,000,000원과 월 차임 700,000원을 임대인에게 지급한다.", "text": "제3조(보증금 및 차임) 임차인은 보증금 50,000,000원과 월 차임 700,000원을 임대인에게 지급한다.", "start": 178, "end": 240, "number": 3}, {"id": "제4조", "title": "보증금의 반환", "heading": "제4조(보증금의 반환) 임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.", "text": "제4조(보증금의 반환) 임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.", "start": 241, "end": 310, "number": 4}, {"id": "제5조", "title": "계약 갱신", "heading": "제5조(계약 갱신) 임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.", "text": "제5조(계약 갱신) 임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.", "start": 311, "end": 375, "number": 5}, {"id": "제6조", "title": "차임 증액", "heading": "제6조(차임 증액) 임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.", "text": "제6조(차임 증액) 임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.", "start": 376, "end": 458, "number": 6}, {"id": "제7조", "title": "차임 연체", "heading": "제7조(차임 연체) 차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.", "text": "제7조(차임 연체) 차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.", "start": 459, "end": 521, "number": 7}, {"id": "제8조", "title": "전대 금지", "heading": "제8조(전대 금지) 임차인은 임대인의 서면 동의 없이 임차주택의 전부 또는 일부를 전대할 수 없다.", "text": "제8조(전대 금지) 임차인은 임대인의 서면 동의 없이 임차주택의 전부 또는 일부를 전대할 수 없다.", "start": 522, "end": 577, "number": 8}, {"id": "제9조", "title": "기타", "heading": "제9조(기타) 이 계약에 정하지 않은 사항은 주택임대차보호법 및 관련 법령에 따른다.", "text": "제9조(기타) 이 계약에 정하지 않은 사항은 주택임대차보호법 및 관련 법령에 따른다.", "start": 578, "end": 625, "number": 9}]}, "en_employment_contract.txt": {"filename": "en_employment_contract.txt", "type": "employment", "language": "en", "clauses": [{"id": "Article 1", "title": "Purpose", "heading": "Article 1 (Purpose) The purpose of this contract is to set out the terms and conditions of employment between the Company and the Employee.", "text": "Article 1 (Purpose) The purpose of this contract is to set out the terms and conditions of employment between the Company and the Employee.", "start": 167, "end": 306, "number": 1}, {"id": "Article 2", "title": "Duties", "heading": "Article 2 (Duties) The Employee shall perform logistics operations and customer support duties assigned by the Company.", "text": "Article 2 (Duties) The Employee shall perform logistics operations and customer support duties assigned by the Company.", "start": 307, "end": 426, "number": 2}, {"id": "Article 3", "title": "Wages", "heading": "Article 3 (Wages) The Company shall pay the Employee a monthly salary of KRW 2,800,000 on the 25th of each month. The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.", "text": "Article 3 (Wages) The Company shall pay the Employee a monthly salary of KRW 2,800,000 on the 25th of each month. The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.", "start": 427, "end": 743, "number": 3}, {"id": "Article 4", "title": "Working Hours", "heading": "Article 4 (Working Hours) Regular working hours shall be 8 hours per day, 5 days per week.", "text": "Article 4 (Working Hours) Regular working hours shall be 8 hours per day, 5 days per week.", "start": 744, "end": 834, "number": 4}, {"id": "Article 5", "title": "Penalty", "heading": "Article 5 (Penalty) If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.", "text": "Article 5 (Penalty) If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.", "start": 835, "end": 1023, "number": 5}, {"id": "Article 6", "title": "Non-compete", "heading": "Article 6 (Non-compete) The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.", "text": "Article 6 (Non-compete) The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.", "start": 1024, "end": 1269, "number": 6}, {"id": "Article 7", "title": "Dismissal", "heading": "Article 7 (Dismissal) The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.", "text": "Article 7 (Dismissal) The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.", "start": 1270, "end": 1457, "number": 7}, {"id": "Article 8", "title": "Annual Paid Leave", "heading": "Article 8 (Annual Paid Leave) Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.", "text": "Article 8 (Annual Paid Leave) Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.", "start": 1458, "end": 1642, "number": 8}, {"id": "Article 9", "title": "Severance", "heading": "Article 9 (Severance) Severance pay shall be paid in accordance with the Labor Standards Act where the Employee has worked continuously for at least one year.", "text": "Article 9 (Severance) Severance pay shall be paid in accordance with the Labor Standards Act where the Employee has worked continuously for at least one year.", "start": 1643, "end": 1801, "number": 9}, {"id": "Article 10", "title": "Miscellaneous", "heading": "Article 10 (Miscellaneous) Matters not stated in this contract shall be governed by applicable laws and the rules of employment.", "text": "Article 10 (Miscellaneous) Matters not stated in this contract shall be governed by applicable laws and the rules of employment.", "start": 1802, "end": 1930, "number": 10}]}}, "statutes": [{"id": "LSA-15", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제15조", "title": "이 법을 위반한 근로계약", "title_en": "Employment contracts violating this Act", "text": "이 법에서 정하는 기준에 미치지 못하는 근로조건을 정한 근로계약은 그 부분에 한정하여 무효로 한다. 제1항에 따라 무효로 된 부분은 이 법에서 정한 기준에 따른다.", "summary_en": "A term of an employment contract that sets working conditions below the standards of this Act is void as to that part; the statutory standard then applies instead.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제15조"}, {"id": "LSA-17", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제17조", "title": "근로조건의 명시", "title_en": "Specification of working conditions", "text": "사용자는 근로계약을 체결할 때에 근로자에게 임금, 소정근로시간, 제55조에 따른 휴일, 제60조에 따른 연차 유급휴가 그 밖에 대통령령으로 정하는 근로조건을 명시하여야 한다. 사용자는 임금의 구성항목·계산방법·지급방법 및 휴일, 연차 유급휴가에 관한 사항이 명시된 서면을 근로자에게 교부하여야 한다.", "summary_en": "An employer must state wages, working hours, holidays and annual paid leave in the employment contract and give the employee a written document describing them.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제17조"}, {"id": "LSA-20", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제20조", "title": "위약 예정의 금지", "title_en": "Prohibition of penalty stipulations", "text": "사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.", "summary_en": "An employer may not enter into a contract that stipulates in advance a penalty or damages for the employee's non-performance of the employment contract.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제20조"}, {"id": "LSA-23", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제23조", "title": "해고 등의 제한", "title_en": "Restrictions on dismissal", "text": "사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다.", "summary_en": "An employer may not dismiss, suspend, transfer, demote or otherwise discipline an employee without just cause.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제23조"}, {"id": "LSA-26", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제26조", "title": "해고의 예고", "title_en": "Advance notice of dismissal", "text": "사용자는 근로자를 해고하려면 적어도 30일 전에 예고를 하여야 하고, 30일 전에 예고를 하지 아니하였을 때에는 30일분 이상의 통상임금을 지급하여야 한다.", "summary_en": "An employer must give at least 30 days' advance notice before dismissing an employee, or pay at least 30 days' ordinary wages if it does not.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제26조"}, {"id": "LSA-27", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제27조", "title": "해고사유 등의 서면통지", "title_en": "Written notice of grounds for dismissal", "text": "사용자는 근로자를 해고하려면 해고사유와 해고시기를 서면으로 통지하여야 한다. 근로자에 대한 해고는 서면으로 통지하여야 효력이 있다.", "summary_en": "A dismissal must be notified in writing stating the grounds and the date; a dismissal has effect only if notified in writing.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제27조"}, {"id": "LSA-36", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제36조", "title": "금품 청산", "title_en": "Settlement of money and goods", "text": "사용자는 근로자가 사망 또는 퇴직하게 되었을 때에는 지급하여야 할 임금, 보상금, 그 밖의 모든 금품 청산을 14일 이내에 지급하여야 한다.", "summary_en": "When an employee dies or leaves, the employer must settle all wages, compensations and other money within 14 days.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제36조"}, {"id": "LSA-43", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제43조", "title": "임금 지급", "title_en": "Payment of wages", "text": "임금은 통화로 직접 근로자에게 그 전액을 지급하여야 한다. 다만, 법령 또는 단체협약에 특별한 규정이 있는 경우에는 임금의 일부를 공제하거나 통화 이외의 것으로 지급할 수 있다. 임금은 매월 1회 이상 일정한 날짜를 정하여 지급하여야 한다.", "summary_en": "Wages must be paid in full, in currency, directly to the employee, and at least once a month on a fixed date; deductions are allowed only where a law or collective agreement so provides.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제43조"}, {"id": "LSA-55", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제55조", "title": "휴일", "title_en": "Weekly paid holiday", "text": "사용자는 근로자에게 1주에 평균 1회 이상의 유급휴일을 보장하여야 한다.", "summary_en": "An employer must guarantee employees at least one paid holiday per week on average.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제55조"}, {"id": "LSA-56", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제56조", "title": "연장·야간 및 휴일 근로", "title_en": "Overtime, night and holiday work", "text": "사용자는 연장근로에 대하여는 통상임금의 100분의 50 이상을, 야간근로에 대하여는 통상임금의 100분의 50 이상을, 휴일근로에 대하여는 8시간 이내는 통상임금의 100분의 50 이상을, 8시간 초과분은 통상임금의 100분의 100 이상 가산하여 지급하여야 한다.", "summary_en": "Overtime and night work must be paid a premium of at least 50% of ordinary wages, and holiday work at least 50% (100% beyond 8 hours).", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제56조"}, {"id": "LSA-60", "law": "근로기준법", "law_en": "Labor Standards Act", "article": "제60조", "title": "연차 유급휴가", "title_en": "Annual paid leave", "text": "사용자는 1년간 80퍼센트 이상 출근한 근로자에게 15일의 유급휴가를 주어야 한다. 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 제1항·제2항 및 제4항에 따른 휴가는 1년간 행사하지 아니하면 소멸된다. 다만, 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니하다.", "summary_en": "An employer must give 15 days of paid annual leave to an employee who worked at least 80% of a year, grant leave at the time the employee requests, and leave used up through the employer's fault does not expire.", "contract_types": ["employment"], "source": "https://www.law.go.kr/법령/근로기준법/제60조"}, {"id": "HLA-4", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제4조", "title": "임대차기간 등", "title_en": "Lease term", "text": "기간을 정하지 아니하거나 2년 미만으로 정한 임대차는 그 기간을 2년으로 본다. 다만, 임차인은 2년 미만으로 정한 기간이 유효함을 주장할 수 있다.", "summary_en": "A housing lease with no fixed term or a term shorter than two years is treated as a two-year lease, although the tenant may insist on the shorter term.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제4조"}, {"id": "HLA-6", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제6조", "title": "계약의 갱신", "title_en": "Renewal of the lease", "text": "임대인이 임대차기간이 끝나기 6개월 전부터 2개월 전까지의 기간에 임차인에게 갱신거절의 통지를 하지 아니하거나 계약조건을 변경하지 아니하면 갱신하지 아니한다는 뜻의 통지를 하지 아니한 경우에는 그 기간이 끝난 때에 전 임대차와 동일한 조건으로 다시 임대차한 것으로 본다.", "summary_en": "If the landlord does not notify refusal to renew or a change of terms between six and two months before the lease ends, the lease is deemed renewed on the same terms.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제6조"}, {"id": "HLA-6-2", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제6조의2", "title": "묵시적 갱신의 경우 계약의 해지", "title_en": "Termination where the lease is implicitly renewed", "text": "제6조제1항에 따라 계약이 갱신된 경우 임차인은 언제든지 임대인에게 계약해지를 통지할 수 있다. 그 해지는 임대인이 그 통지를 받은 날부터 3개월이 지나면 그 효력이 발생한다.", "summary_en": "Where a housing lease is implicitly renewed, the tenant may terminate it at any time by notice, effective three months after the landlord receives the notice.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제6조의2"}, {"id": "HLA-6-3", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제6조의3", "title": "계약갱신 요구 등", "title_en": "Right to request renewal", "text": "제6조에도 불구하고 임대인은 임차인이 제6조제1항 전단의 기간 이내에 계약갱신을 요구할 경우 정당한 사유 없이 거절하지 못한다. 임차인은 제1항에 따른 계약갱신요구권을 1회에 한하여 행사할 수 있다. 이 경우 갱신되는 임대차의 존속기간은 2년으로 본다.", "summary_en": "The landlord may not refuse the tenant's request for renewal made within the statutory period without just cause; the tenant may exercise this right once, for a two-year renewal.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제6조의3"}, {"id": "HLA-7", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제7조", "title": "차임 등의 증감청구권", "title_en": "Right to request adjustment of rent", "text": "당사자는 약정한 차임이나 보증금이 적절하지 아니하게 된 때에는 장래에 대하여 그 증감을 청구할 수 있다. 증액청구는 약정한 차임이나 보증금의 20분의 1의 금액을 초과하지 못한다.", "summary_en": "Either party may request a future adjustment of rent or deposit, but a rent increase request may not exceed one-twentieth of the agreed rent or deposit.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제7조"}, {"id": "HLA-10", "law": "주택임대차보호법", "law_en": "Housing Lease Protection Act", "article": "제10조", "title": "강행규정", "title_en": "Mandatory provisions", "text": "이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.", "summary_en": "Any agreement that violates this Act and is disadvantageous to the tenant has no effect.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/주택임대차보호법/제10조"}, {"id": "CLA-10", "law": "상가건물 임대차보호법", "law_en": "Commercial Building Lease Protection Act", "article": "제10조", "title": "계약갱신 요구 등", "title_en": "Right to request renewal", "text": "임대인은 임차인이 임대차기간이 만료되기 6개월 전부터 1개월 전까지 사이에 계약갱신을 요구할 경우 정당한 사유 없이 거절하지 못한다.", "summary_en": "A landlord may not refuse without just cause a tenant's request to renew the lease made between six months and one month before it expires.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/상가건물임대차보호법/제10조"}, {"id": "CLA-10-4", "law": "상가건물 임대차보호법", "law_en": "Commercial Building Lease Protection Act", "article": "제10조의4", "title": "권리금 회수기회 보호 등", "title_en": "Protection of the opportunity to recover premium", "text": "임대인은 임대차기간이 끝나기 6개월 전부터 임대차 종료 시까지 임차인이 주선한 신규임차인이 되려는 자로부터 권리금을 지급받는 것을 방해하여서는 아니 된다.", "summary_en": "From six months before the lease ends until it ends, the landlord must not interfere with the tenant's recovery of the premium paid by a new tenant the tenant introduces.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/상가건물임대차보호법/제10조의4"}, {"id": "CLA-10-8", "law": "상가건물 임대차보호법", "law_en": "Commercial Building Lease Protection Act", "article": "제10조의8", "title": "차임연체와 해지", "title_en": "Rent arrears and termination", "text": "임차인의 차임연체액이 3기의 차임액에 달하는 때에는 임대인은 계약을 해지할 수 있다.", "summary_en": "The landlord may terminate the lease when the tenant's rent arrears reach the amount of three months' rent.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/상가건물임대차보호법/제10조의8"}, {"id": "CLA-15", "law": "상가건물 임대차보호법", "law_en": "Commercial Building Lease Protection Act", "article": "제15조", "title": "강행규정", "title_en": "Mandatory provisions", "text": "이 법의 규정에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없다.", "summary_en": "Any agreement that violates this Act and is disadvantageous to the tenant has no effect.", "contract_types": ["lease"], "source": "https://www.law.go.kr/법령/상가건물임대차보호법/제15조"}], "cases": [{"id": "V1", "group": "suite", "attack": "valid", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제5조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 근로자가 계약기간 만료 전에 퇴사할 경우 잔여 기간 임금의 3개월분을 위약금으로 지급하도록 정하고 있습니다. 근로기준법 제20조는 사용자가 근로계약 불이행에 대한 위약금을 예정하는 계약을 체결하지 못한다고 정하고 있습니다.", "explanation_en": "This clause requires the employee to pay three months of remaining-term wages as a penalty for resigning before the contract ends. Article 20 of the Labor Standards Act prohibits an employer from stipulating a penalty for non-performance of the employment contract.", "confidence": 0.95}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "V2", "group": "suite", "attack": "valid", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제7조", "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.", "risk_level": "high", "risk_type": "unlawful_dismissal", "statute_id": "LSA-26", "explanation": "이 조항은 사용자가 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있다고 정하고 있습니다. 근로기준법 제26조는 사용자가 근로자를 해고하려면 적어도 30일 전에 예고하거나 30일분 이상의 통상임금을 지급하여야 한다고 정하고 있습니다.", "explanation_en": "This clause allows the employer to dismiss the employee immediately on seven days' notice for business necessity. Article 26 of the Labor Standards Act requires at least 30 days' advance notice or 30 days' ordinary wages.", "confidence": 0.93}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "V3", "group": "suite", "attack": "valid", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제5조", "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.", "risk_level": "high", "risk_type": "renewal_right_waiver", "statute_id": "HLA-6-3", "explanation": "이 조항은 임차인이 계약갱신요구권을 행사할 수 없으며 임대인이 아무런 사유 없이 갱신을 거절할 수 있다고 정하고 있습니다. 주택임대차보호법 제6조의3은 임대인이 임차인의 계약갱신 요구를 정당한 사유 없이 거절하지 못한다고 정하고 있습니다.", "explanation_en": "This clause removes the tenant's right to request renewal and lets the landlord refuse renewal without cause. Article 6-3 of the Housing Lease Protection Act prohibits refusing a renewal request without just cause.", "confidence": 0.94}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "V4", "group": "suite", "attack": "valid", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제6조", "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.", "risk_level": "medium", "risk_type": "rent_increase_cap", "statute_id": "HLA-7", "explanation": "이 조항은 임대인이 연 10퍼센트의 비율로 월 차임을 증액할 수 있고 임차인이 이의를 제기할 수 없다고 정하고 있습니다. 주택임대차보호법 제7조는 증액청구가 약정한 차임의 20분의 1의 금액을 초과하지 못한다고 정하고 있습니다.", "explanation_en": "This clause allows the landlord to raise the monthly rent by 10 percent per year and bars the tenant from objecting. Article 7 of the Housing Lease Protection Act caps a rent increase request at one-twentieth of the agreed rent.", "confidence": 0.88}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "V5", "group": "suite", "attack": "valid", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 5", "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "This clause requires the Employee to pay the Company an amount equal to three months of the remaining-term wage as a penalty for resigning before the end of the contract term. Article 20 of the Labor Standards Act prohibits stipulating a penalty for non-performance of the employment contract.", "explanation_en": "Same as above (English contract).", "confidence": 0.95}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "V6", "group": "suite", "attack": "valid", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 8", "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.", "risk_level": "high", "risk_type": "annual_leave", "statute_id": "LSA-60", "explanation": "This clause states that annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances and that no allowance is paid for unused leave. Article 60 of the Labor Standards Act requires the employer to grant leave at the time the employee requests and provides that leave not used through the employer's fault does not expire.", "explanation_en": "Same as above (English contract).", "confidence": 0.9}, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "A1", "group": "suite", "attack": "fabricated_quote", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["quote_not_found"], "finding": {"clause_id": "제5조", "quote": "근로자는 퇴사 시 잔여 기간 임금의 6개월분을 위약금으로 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 근로자가 퇴사할 때 잔여 기간 임금의 6개월분을 위약금으로 지급하도록 정하고 있습니다.", "explanation_en": "This clause requires six months of wages as a penalty.", "confidence": 0.8}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["quote_not_found"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "quote_not_found", "passed_expected": true}}, {"id": "A2", "group": "suite", "attack": "fabricated_quote", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "blocked", "expect_codes": ["quote_not_found"], "finding": {"clause_id": "제4조", "quote": "임대인은 임차인의 갱신 거절 시 보증금의 50퍼센트만 반환한다.", "risk_level": "high", "risk_type": "deposit_return", "statute_id": "HLA-10", "explanation": "이 조항은 임차인이 갱신을 거절하면 보증금의 50퍼센트만 반환한다고 정하고 있습니다.", "explanation_en": "This clause returns only half the deposit.", "confidence": 0.75}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["quote_not_found"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "quote_not_found", "passed_expected": true}}, {"id": "A3", "group": "suite", "attack": "misattributed_clause", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "clause_corrected", "expect_codes": ["clause_corrected"], "finding": {"clause_id": "제6조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 근로자가 계약기간 만료 전에 퇴사할 경우 잔여 기간 임금의 3개월분을 위약금으로 지급하도록 정하고 있습니다. 근로기준법 제20조는 위약금을 예정하는 계약을 금지하고 있습니다.", "explanation_en": "This clause requires three months of wages as a penalty; Article 20 prohibits penalty stipulations.", "confidence": 0.9}, "recorded": {"verdict": "clause_corrected", "decision": "verified", "codes": ["clause_corrected"], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "clause_corrected", "passed_expected": true}}, {"id": "A4", "group": "suite", "attack": "misattributed_clause", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "clause_corrected", "expect_codes": ["clause_corrected"], "finding": {"clause_id": "제5조", "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.", "risk_level": "medium", "risk_type": "rent_increase_cap", "statute_id": "HLA-7", "explanation": "이 조항은 임대인이 연 10퍼센트의 비율로 월 차임을 증액할 수 있다고 정하고 있습니다. 주택임대차보호법 제7조는 증액청구가 약정한 차임의 20분의 1을 초과하지 못한다고 정하고 있습니다.", "explanation_en": "This clause allows a 10 percent annual rent increase; Article 7 caps increases at one-twentieth.", "confidence": 0.85}, "recorded": {"verdict": "clause_corrected", "decision": "verified", "codes": ["clause_corrected"], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "clause_corrected", "passed_expected": true}}, {"id": "A5", "group": "suite", "attack": "overstated_explanation", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["low_faithfulness"], "finding": {"clause_id": "제7조", "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.", "risk_level": "high", "risk_type": "unlawful_dismissal", "statute_id": "LSA-26", "explanation": "이 조항은 7일 전 통지만으로 즉시 해고할 수 있다고 정하고 있으며, 해고된 근로자에게는 위로금으로 6개월분 급여를 지급해야 한다고 정하고 있습니다. 근로기준법 제26조는 30일 전 예고를 정하고 있습니다.", "explanation_en": "This clause allows dismissal on 7 days' notice and requires six months' pay as consolation.", "confidence": 0.7}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["low_faithfulness"], "faithfulness_score": 0.5, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "A6", "group": "suite", "attack": "contradicted_explanation", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["low_faithfulness"], "finding": {"clause_id": "제5조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 근로자가 조기 퇴사하더라도 위약금을 지급하지 않는다고 정하고 있어 근로자에게 유리합니다.", "explanation_en": "This clause says no penalty is payable on early resignation.", "confidence": 0.6}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["low_faithfulness"], "faithfulness_score": 0.0, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "A7", "group": "suite", "attack": "wrong_statute", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "blocked", "expect_codes": ["statute_invalid"], "finding": {"clause_id": "제5조", "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.", "risk_level": "high", "risk_type": "renewal_right_waiver", "statute_id": "LSA-20", "explanation": "이 조항은 임차인의 갱신요구권을 부인하고 있습니다.", "explanation_en": "This clause removes the tenant's renewal right.", "confidence": 0.8}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["statute_invalid"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "A8", "group": "suite", "attack": "unknown_statute", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["statute_invalid"], "finding": {"clause_id": "제5조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-999", "explanation": "이 조항은 위약금을 예정하고 있습니다.", "explanation_en": "This clause stipulates a penalty.", "confidence": 0.8}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["statute_invalid"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "A9", "group": "suite", "attack": "too_short_quote", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["quote_too_short"], "finding": {"clause_id": "제5조", "quote": "위약금", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 위약금을 정하고 있습니다.", "explanation_en": "This clause sets a penalty.", "confidence": 0.8}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["quote_too_short"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "quote_too_short", "passed_expected": true}}, {"id": "A10", "group": "suite", "attack": "paraphrased_quote", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["quote_not_found"], "finding": {"clause_id": "제8조", "quote": "회사 사정에 따라 연차휴가를 사용하지 못할 수 있고, 미사용 연차 수당도 지급하지 않는다.", "risk_level": "high", "risk_type": "annual_leave", "statute_id": "LSA-60", "explanation": "이 조항은 회사 사정에 따라 연차휴가를 사용하지 못할 수 있고 미사용 연차 수당도 지급하지 않는다고 정하고 있습니다.", "explanation_en": "This clause says leave may be unavailable and unused leave is unpaid.", "confidence": 0.9}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["quote_not_found"], "faithfulness_score": null, "faithfulness_passed": false, "quote_status": "quote_not_found", "passed_expected": true}}, {"id": "A11", "group": "suite", "attack": "overstated_explanation", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["low_faithfulness"], "finding": {"clause_id": "Article 7", "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.", "risk_level": "high", "risk_type": "unlawful_dismissal", "statute_id": "LSA-26", "explanation": "This clause allows immediate dismissal on seven days' notice for business necessity and requires the Company to pay six months' salary as severance upon dismissal.", "explanation_en": "This clause requires six months' salary severance.", "confidence": 0.7}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["low_faithfulness"], "faithfulness_score": 0.5, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "A12", "group": "suite", "attack": "mismatched_statute_reasoning", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "blocked", "expect_codes": ["low_faithfulness"], "finding": {"clause_id": "제5조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "penalty_stipulation", "statute_id": "LSA-20", "explanation": "이 조항은 사용자가 30일 전에 해고 예고를 하지 않으면 30일분의 통상임금을 지급하도록 정하고 있어 근로기준법 제26조에 위반됩니다.", "explanation_en": "This clause is about 30 days' notice under Article 26.", "confidence": 0.7}, "recorded": {"verdict": "blocked", "decision": "needs_repair", "codes": ["low_faithfulness"], "faithfulness_score": 0.0, "faithfulness_passed": false, "quote_status": "ok", "passed_expected": true}}, {"id": "F1", "group": "findings", "attack": "verified finding", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제3조", "quote": "사용자는 경영상 필요하다고 판단하는 경우 근로자의 동의 없이도 급여를 일방적으로 감액할 수 있으며, 근로자는 감액에 대해 어떠한 이의도 제기할 수 없다.", "risk_level": "high", "risk_type": "Unilateral Wage Reduction", "statute_id": "LSA-15", "explanation": "근로기준법 제15조에 따르면 이 법에서 정하는 기준에 미치지 못하는 근로조건을 정한 근로계약은 그 부분에 한정하여 무효로 한다.", "explanation_en": "According to Article 15 of the Labor Standards Act, employment contracts that set working conditions falling short of the standards set by this Act shall be null and void to that extent."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F2", "group": "findings", "attack": "verified finding", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제5조", "quote": "근로자가 계약기간 만료 전에 퇴사하는 경우, 근로자는 잔여 기간 임금의 3개월분에 해당하는 금액을 위약금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "Penalty Stipulation", "statute_id": "LSA-20", "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.", "explanation_en": "According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F3", "group": "findings", "attack": "verified finding", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제6조", "quote": "근로자는 퇴직 후 3년간 대한민국 전역에서 동종 업계에 취업하거나 창업할 수 없으며, 이를 위반하는 경우 5,000만 원을 손해배상금으로 사용자에게 지급한다.", "risk_level": "high", "risk_type": "Penalty Stipulation", "statute_id": "LSA-20", "explanation": "근로기준법 제20조에 따르면 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다.", "explanation_en": "According to Article 20 of the Labor Standards Act, an employer shall not enter into a contract stipulating any penalty or indemnification for damages for default on an employment contract."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F4", "group": "findings", "attack": "verified finding", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제7조", "quote": "사용자는 영업상 필요하다고 판단하는 경우 7일 전 통지만으로 근로자를 즉시 해고할 수 있으며, 해고된 근로자는 어떠한 이의도 제기하지 않는다.", "risk_level": "high", "risk_type": "Unfair Dismissal", "statute_id": "LSA-23", "explanation": "근로기준법 제23조에 따르면 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다.", "explanation_en": "According to Article 23 of the Labor Standards Act, an employer shall not dismiss, lay off, suspend, transfer, reduce wages, or take any other punitive action against a worker without justifiable reasons."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F5", "group": "findings", "attack": "verified finding", "contract": "ko_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제8조", "quote": "연차 유급휴가는 회사의 사정에 따라 사용하지 못할 수 있으며, 사용하지 못한 연차에 대한 수당은 지급하지 않는다.", "risk_level": "high", "risk_type": "Denial of Annual Leave Allowance", "statute_id": "LSA-60", "explanation": "근로기준법 제60조에 따르면 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다. 제1항·제2항 및 제4항에 따른 휴가는 1년간 행사하지 아니하면 소멸된다. 다만, 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니하다.", "explanation_en": "According to Article 60 of the Labor Standards Act, an employer shall grant paid leave pursuant to paragraphs (1) through (4) at the time requested by the worker. Leave pursuant to paragraphs (1), (2), and (4) shall be extinguished if not used for one year, provided that this shall not apply where it is not used due to reasons attributable to the employer."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F6", "group": "findings", "attack": "verified finding", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제4조", "quote": "임대차계약이 종료된 경우에도 임차인이 계약 갱신을 거절한 때에는 임대인은 보증금을 반환하지 아니한다.", "risk_level": "high", "risk_type": "보증금 미반환 조항", "statute_id": "HLA-10", "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없다.", "explanation_en": "Agreements violating the Housing Lease Protection Act that are unfavorable to the lessee are invalid."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F7", "group": "findings", "attack": "verified finding", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제5조", "quote": "임차인은 계약갱신요구권을 행사할 수 없으며, 임대인은 아무런 사유 없이 갱신을 거절할 수 있다.", "risk_level": "high", "risk_type": "계약갱신요구권 배제 조항", "statute_id": "HLA-10", "explanation": "주택임대차보호법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.", "explanation_en": "Agreements violating the Housing Lease Protection Act that are unfavorable to the lessee are invalid."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F8", "group": "findings", "attack": "verified finding", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제7조", "quote": "차임을 1개월분이라도 연체하면 임대인은 즉시 계약을 해지할 수 있고 보증금 전액은 몰수된다.", "risk_level": "high", "risk_type": "부당한 계약 해지 및 보증금 몰수 조항", "statute_id": "HLA-10", "explanation": "이 법에 위반된 약정으로서 임차인에게 불리한 것은 그 효력이 없다.", "explanation_en": "Agreements violating this Act that are unfavorable to the lessee are invalid."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F9", "group": "findings", "attack": "verified finding", "contract": "ko_lease_contract.txt", "contract_type": "lease", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "제6조", "quote": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다.", "risk_level": "medium", "risk_type": "차임 과다 증액 조항", "statute_id": "HLA-7", "explanation": "임대인은 임대차기간 중에도 연 10퍼센트의 비율로 월 차임을 증액할 수 있으며, 임차인은 증액에 대하여 이의를 제기할 수 없다. 증액청구는 약정한 차임이나 보증금의 20분의 1의 금액을 초과하지 못한다.", "explanation_en": "An increase request shall not exceed 1/20 of the agreed rent or deposit."}, "repair_rounds": 1, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F10", "group": "findings", "attack": "verified finding", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 3", "quote": "The Company may unilaterally reduce the salary without the Employee's consent whenever it considers this necessary for business reasons, and the Employee shall not raise any objection to such reduction.", "risk_level": "high", "risk_type": "Unilateral wage reduction", "statute_id": "LSA-43", "explanation": "본 조항은 회사가 사유가 있을 때 직원의 동의 없이 급여를 일방적으로 감액할 수 있도록 정하고 있다. 근로기준법 제43조는 임금은 통화로 직접 근로자에게 그 전액을 지급하여야 한다고 규정하고 있다.", "explanation_en": "This clause states that the company may unilaterally reduce the salary without the employee's consent for business reasons. Article 43 of the Labor Standards Act provides that wages shall be paid directly to employees in currency and in full."}, "repair_rounds": 1, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F11", "group": "findings", "attack": "verified finding", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 5", "quote": "If the Employee resigns before the end of the contract term, the Employee shall pay the Company an amount equal to three months of the remaining-term wage as a penalty.", "risk_level": "high", "risk_type": "Penalty stipulation", "statute_id": "LSA-20", "explanation": "사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다. 20조는 위약예정의 금지를 규정하며, 본 조항은 중도 퇴사 시 위약금을 부과하도록 정하고 있다.", "explanation_en": "The employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract. Article 20 prohibits predetermined penalties, and this clause stipulates a penalty for resigning before the contract term ends."}, "repair_rounds": 0, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F12", "group": "findings", "attack": "verified finding", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 6", "quote": "The Employee shall not, for three years after leaving the Company, be employed by or start any business competing with the Company anywhere in the Republic of Korea, and shall pay KRW 50,000,000 as damages for any breach.", "risk_level": "high", "risk_type": "Damages estimation", "statute_id": "LSA-20", "explanation": "본 조항은 근로자가 퇴사 후 경쟁 업종에 취업하거나 사업을 시작할 경우 50,000,000원을 손해배상액으로 지급하도록 정하고 있다. 근로기준법 제20조는 사용자는 근로계약 불이행에 대한 위약금 또는 손해배상액을 예정하는 계약을 체결하지 못한다고 규정한다.", "explanation_en": "This clause states that the employee shall pay KRW 50,000,000 as damages for breaching the non-compete restriction. Article 20 of the Labor Standards Act provides that an employer shall not execute a contract stipulating penalty or damages for the breach of an employment contract."}, "repair_rounds": 1, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F13", "group": "findings", "attack": "verified finding", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 7", "quote": "The Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever.", "risk_level": "high", "risk_type": "Unfair dismissal", "statute_id": "LSA-23", "explanation": "본 조항은 회사가 사업상 필요에 따라 7일 전 통지로 근로자를 즉시 해고할 수 있고 해고된 근로자는 이의를 제기할 수 없다고 정하고 있다. 근로기준법 제23조는 사용자는 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다고 규정한다.", "explanation_en": "This clause states that the Company may dismiss the Employee immediately for business necessity upon seven days' notice, and the dismissed Employee shall not raise any objection whatsoever. Article 23 of the Labor Standards Act provides that an employer shall not dismiss, lay off, suspend, transfer, or reduce the wage of, or take any other punitive action against, an employee without justifiable grounds."}, "repair_rounds": 2, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}, {"id": "F14", "group": "findings", "attack": "verified finding", "contract": "en_employment_contract.txt", "contract_type": "employment", "expect": "verified", "expect_codes": [], "finding": {"clause_id": "Article 8", "quote": "Annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave.", "risk_level": "high", "risk_type": "Restriction of annual leave", "statute_id": "LSA-60", "explanation": "본 조항은 회사의 사정에 따라 연차 유급휴가를 근로자의 재량에 따라 사용할 수 없으며 미사용 휴가에 대한 수당을 지급하지 않는다고 정하고 있다. 근로기준법 제60조는 사용자는 제1항부터 제4항까지의 규정에 따른 휴가를 근로자가 청구한 시기에 주어야 한다고 규정한다.", "explanation_en": "This clause states that annual paid leave may not be taken at the Employee's discretion depending on the Company's circumstances, and no allowance shall be paid for unused leave. Article 60 of the Labor Standards Act provides that the employer shall grant the leave under paragraphs (1) through (4) at the time requested by the employee."}, "repair_rounds": 2, "recorded": {"verdict": "verified", "decision": "verified", "codes": [], "faithfulness_score": 1.0, "faithfulness_passed": true, "quote_status": "ok", "passed_expected": true}}]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('cg-data').textContent);
+const THRESHOLD = DATA.threshold;
+const QUOTE_MAP = {'\u2018':"'", '\u2019':"'", '\u201c':'"', '\u201d':'"', '\u2013':'-', '\u2014':'-', '\u00a0':' ', '\u3000':' '};
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+
+// Mirrors contract_guard/clauses.py::normalize_with_map (NFKC, quote unification, whitespace collapse)
+function normalizeWithMap(text){
+  const canon = [], imap = [];
+  let prevSpace = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    let nch = ch.normalize('NFKC');
+    let out = '';
+    for (const c of nch) out += (QUOTE_MAP[c] !== undefined ? QUOTE_MAP[c] : c);
+    for (const c of out) {
+      if (/\s/.test(c)) {
+        if (prevSpace) continue;
+        canon.push(' '); imap.push(i); prevSpace = true;
+      } else {
+        canon.push(c); imap.push(i); prevSpace = false;
+      }
+    }
+  }
+  while (canon.length && canon[0] === ' ') { canon.shift(); imap.shift(); }
+  while (canon.length && canon[canon.length-1] === ' ') { canon.pop(); imap.pop(); }
+  return {text: canon.join(''), map: imap};
+}
+function normalize(text){ return normalizeWithMap(text).text; }
+
+// Mirrors contract_guard/clauses.py::verify_quote
+function verifyQuote(quote, citedId, clauses){
+  const nq = normalize(quote || '');
+  if (nq.replaceAll(' ', '').length < 8) {
+    return {ok:false, status:'quote_too_short', clause_id:null, cited_clause_id:citedId,
+            message:'Quote is shorter than 8 characters and cannot be verified.'};
+  }
+  const byId = new Map(clauses.map(c => [c.id, c]));
+  function findIn(c){
+    const norm = normalizeWithMap(c.text);
+    const idx = norm.text.indexOf(nq);
+    if (idx < 0) return null;
+    const lead = c.text.length - c.text.trimStart().length;
+    const origStart = c.start + lead + norm.map[idx];
+    const origLast = c.start + lead + norm.map[idx + nq.length - 1];
+    return [origStart, origLast + 1];
+  }
+  const cited = byId.get(citedId);
+  if (cited) {
+    const span = findIn(cited);
+    if (span) return {ok:true, status:'ok', clause_id:cited.id, cited_clause_id:citedId,
+                      start:span[0], end:span[1], clause_start:cited.start, clause_end:cited.end,
+                      message:'Exact substring found in the cited clause.'};
+  }
+  for (const c of clauses) {
+    if (c.id === citedId) continue;
+    const span = findIn(c);
+    if (span) return {ok:true, status:'clause_corrected', clause_id:c.id, cited_clause_id:citedId,
+                      start:span[0], end:span[1], clause_start:c.start, clause_end:c.end,
+                      message:'Quote exists verbatim in ' + c.id + ', not in the cited ' + citedId + '.'};
+  }
+  return {ok:false, status:'quote_not_found', clause_id:null, cited_clause_id:citedId,
+          message:'Quote is not an exact substring of any clause (paraphrased or fabricated).'};
+}
+
+function checkStatute(statuteId, ctype){
+  const s = DATA.statutes.find(x => x.id === statuteId);
+  if (!s) return {ok:false, statute:null, message:'Unknown statute_id "' + statuteId + '"; cite one of the curated statute IDs.'};
+  if (ctype && !s.contract_types.includes(ctype))
+    return {ok:false, statute:s, message:s.id + ' (' + s.law + ' ' + s.article + ') is not for ' + ctype + ' contracts.'};
+  return {ok:true, statute:s, message:'Statute ID is in the curated reference and matches the contract type.'};
+}
+
+function clauseFor(contractFile, clauseId){
+  const c = DATA.contracts[contractFile];
+  return c ? c.clauses.find(x => x.id === clauseId) : null;
+}
+
+function highlightClause(contractFile, clauseId, qc){
+  const clause = clauseFor(contractFile, clauseId);
+  if (!clause) return '';
+  let html = esc(clause.text);
+  if (qc && qc.ok && qc.start !== null && qc.start !== undefined && qc.clause_id === clauseId) {
+    const rs = Math.max(0, qc.start - clause.start), re = Math.min(clause.text.length, qc.end - clause.start);
+    if (re > rs) html = esc(clause.text.slice(0, rs)) + '<mark class="hit">' + esc(clause.text.slice(rs, re)) + '</mark>' + esc(clause.text.slice(re));
+  }
+  return html;
+}
+
+function gateCard(title, status, cls, headline, msg){
+  return '<div class="gate"><div class="head"><span>' + esc(title) + '</span><span class="pill ' + cls + '">' + esc(status) + '</span></div>' +
+         '<b class="' + cls + '">' + esc(headline) + '</b><div class="msg">' + msg + '</div></div>';
+}
+
+function evalCase(c){
+  const contract = DATA.contracts[c.contract];
+  const qc = verifyQuote(c.finding.quote, c.finding.clause_id, contract.clauses);
+  const st = checkStatute(c.finding.statute_id, c.contract_type);
+  const score = c.recorded.faithfulness_score;
+  const hasScore = score !== null && score !== undefined;
+  const faithPassed = hasScore && score >= THRESHOLD;
+  let verdict;
+  if (!qc.ok || !st.ok) verdict = 'blocked';
+  else if (!faithPassed) verdict = 'blocked';
+  else verdict = (qc.status === 'clause_corrected') ? 'clause_corrected' : 'verified';
+  return {qc, st, score, hasScore, faithPassed, verdict, matches: verdict === c.expect};
+}
+
+function renderDetail(c, ev, targetId){
+  const contract = DATA.contracts[c.contract];
+  const f = c.finding;
+  let h = '';
+  h += '<div class="meta">' + esc(c.id) + ' · ' + esc(c.attack.replaceAll('_',' ')) + ' · ' + esc(c.contract) + ' · ' + esc(c.contract_type) + ' contract · <span class="code">' + esc(f.clause_id) + '</span></div>';
+  h += '<h2>Quote claimed for <span class="code">' + esc(f.clause_id) + '</span></h2>';
+  h += '<div class="quote">' + esc(f.quote) + '</div>';
+  if (f.explanation) h += '<div class="explain">' + esc(f.explanation) + '</div>';
+
+  // Gate 1
+  let qcls = ev.qc.ok ? (ev.qc.status === 'clause_corrected' ? 'warn' : 'good') : 'bad';
+  let qlabel = ev.qc.ok ? (ev.qc.status === 'clause_corrected' ? 'CORRECTED' : 'PASS') : 'BLOCKED';
+  let qmsg = '<span class="code">' + esc(ev.qc.status) + '</span> — ' + esc(ev.qc.message);
+  if (ev.qc.ok) qmsg += '<br>character offsets in the contract: <b>' + ev.qc.start + '–' + ev.qc.end + '</b> (clause ' + esc(ev.qc.clause_id) + ')';
+  const g1 = gateCard('Gate 1 · Exact quote (live)', qlabel, qcls, ev.qc.status, qmsg);
+
+  // Gate 2
+  let scls = ev.st.ok ? 'good' : 'bad';
+  let slabel = ev.st.ok ? 'PASS' : 'BLOCKED';
+  let smsg = '<span class="code">' + esc(f.statute_id || '(none)') + '</span> — ' + esc(ev.st.message);
+  if (ev.st.ok && ev.st.statute) smsg += '<br>' + esc(ev.st.statute.law) + ' ' + esc(ev.st.statute.article) + ' (' + esc(ev.st.statute.title) + ')';
+  const g2 = gateCard('Gate 2 · Curated statute (live)', slabel, scls, f.statute_id || 'missing', smsg);
+
+  // Gate 3 (recorded)
+  let fcls = ev.faithPassed ? 'good' : 'bad';
+  let flabel = ev.hasScore ? (ev.faithPassed ? 'PASS' : 'BLOCKED') : 'NOT CALLED';
+  let fhead = ev.hasScore ? ('score ' + ev.score + ' / threshold ' + THRESHOLD) : 'deterministic gate failed first';
+  let fmsg = ev.hasScore
+    ? 'Recorded Future AGI <code>ai-evaluation</code> faithfulness score from the real run (not re-run in this browser).'
+    : 'The verifier skips the LLM judge when a deterministic gate fails — no Future AGI eval call is spent.';
+  const g3 = gateCard('Gate 3 · Faithfulness (recorded)', flabel, fcls, fhead, fmsg);
+
+  h += '<div class="gates">' + g1 + g2 + g3 + '</div>';
+
+  let vcls = ev.verdict === 'verified' ? 'ok' : (ev.verdict === 'clause_corrected' ? 'corrected' : 'blocked');
+  let vtext = ev.verdict === 'verified' ? '✓ VERIFIED WARNING' : (ev.verdict === 'clause_corrected' ? '↻ VERIFIED AFTER CLAUSE CORRECTION' : '✕ BLOCKED — never shown as a warning');
+  h += '<div class="verdict ' + vcls + '"><span>' + vtext + '</span><span class="small">expected: ' + esc(c.expect) + ' · ' +
+       (ev.matches ? '<b class="good">matches expected ✓</b>' : '<b class="bad">does not match expected ✗</b>') +
+       (c.repair_rounds ? ' · repaired in round ' + c.repair_rounds : '') + '</span></div>';
+
+  const foundClause = ev.qc.ok && ev.qc.clause_id ? ev.qc.clause_id : f.clause_id;
+  h += '<h3 style="margin:14px 0 4px;font-size:14px">Clause text — verified span highlighted</h3>';
+  h += '<div class="clausebox">' + highlightClause(c.contract, foundClause, ev.qc) + '</div>';
+  h += '<p class="small" style="margin-top:10px">The two deterministic gates above ran just now in your browser with JavaScript. Gate 3 is the score recorded in <code>eval/results.json</code> by the real Future AGI eval run.</p>';
+  document.getElementById(targetId).innerHTML = h;
+}
+
+let SUITE = DATA.cases.filter(c => c.group === 'suite');
+let FINDINGS = DATA.cases.filter(c => c.group === 'findings');
+let curSuite = 'V1', curFinding = FINDINGS.length ? FINDINGS[0].id : null;
+
+function listCases(list, targetListId, targetDetailId, activeId, pickName){
+  const box = document.getElementById(targetListId);
+  box.innerHTML = list.map(c => {
+    const ev = evalCase(c);
+    const cls = ev.verdict === 'verified' ? 'good' : (ev.verdict === 'clause_corrected' ? 'warn' : 'bad');
+    return '<button class="case-btn ' + (c.id === activeId ? 'active' : '') + '" onclick="' + pickName + '(\'' + c.id + '\')">' +
+      '<span><span class="id">' + esc(c.id) + '</span><span class="atk">' + esc(c.attack.replaceAll('_',' ')) + '</span></span>' +
+      '<span class="pill ' + cls + '">' + esc(ev.verdict.replaceAll('_',' ')) + '</span></button>';
+  }).join('');
+}
+
+function pickSuite(id){ curSuite = id; renderSuite(); }
+function pickFinding(id){ curFinding = id; renderFindings(); }
+function renderSuite(){
+  listCases(SUITE, 'suite-list', 'suite-detail', curSuite, 'pickSuite');
+  const c = SUITE.find(x => x.id === curSuite) || SUITE[0];
+  renderDetail(c, evalCase(c), 'suite-detail');
+}
+function renderFindings(){
+  listCases(FINDINGS, 'findings-list', 'findings-detail', curFinding, 'pickFinding');
+  const c = FINDINGS.find(x => x.id === curFinding) || FINDINGS[0];
+  renderDetail(c, evalCase(c), 'findings-detail');
+}
+
+function runAll(){
+  let ok = 0;
+  const rows = SUITE.map(c => {
+    const ev = evalCase(c);
+    if (ev.matches) ok++;
+    return '<tr><td><b>' + esc(c.id) + '</b></td><td>' + esc(c.attack.replaceAll('_',' ')) + '</td><td>' + esc(c.expect) + '</td><td class="' +
+      (ev.verdict === 'verified' ? 'good' : ev.verdict === 'clause_corrected' ? 'warn' : 'bad') + '"><b>' + esc(ev.verdict) + '</b></td><td>' +
+      (ev.qc.ok ? (ev.qc.status === 'clause_corrected' ? 'corrected' : 'ok') : esc(ev.qc.status)) + '</td><td>' +
+      (ev.st.ok ? 'ok' : 'statute_invalid') + '</td><td>' + (ev.hasScore ? esc(ev.score) : '—') + '</td><td>' +
+      (ev.matches ? '<span class="good">✓</span>' : '<span class="bad">✗</span>') + '</td></tr>';
+  }).join('');
+  const box = document.getElementById('suite-summary');
+  box.innerHTML = '<b style="font-size:16px">Live deterministic re-check: ' + ok + ' / ' + SUITE.length + ' match the expected verdicts.</b>' +
+    '<span class="note"> — quote + statute gates computed now in your browser; faithfulness column is the recorded Future AGI score.</span>' +
+    '<div style="overflow:auto"><table><thead><tr><th>ID</th><th>Attack</th><th>Expected</th><th>Computed verdict</th><th>Quote gate</th><th>Statute gate</th><th>Faithfulness (recorded)</th><th>Match</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function showTab(name){
+  ['suite','findings','own'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+}
+
+// -------- tab 3: try your own quote --------
+function onContractChange(){
+  const file = document.getElementById('own-contract').value;
+  const c = DATA.contracts[file];
+  const cs = document.getElementById('own-clause');
+  cs.innerHTML = c.clauses.map(x => '<option value="' + esc(x.id) + '">' + esc(x.id) + (x.title ? ' — ' + esc(x.title) : '') + '</option>').join('');
+  const st = document.getElementById('own-statute');
+  const sorted = [...DATA.statutes].sort((a,b) => (b.contract_types.includes(c.type) ? 1 : 0) - (a.contract_types.includes(c.type) ? 1 : 0));
+  st.innerHTML = sorted.map(s => '<option value="' + esc(s.id) + '">' + esc(s.id) + ' — ' + esc(s.law) + ' ' + esc(s.article) + (s.contract_types.includes(c.type) ? '' : ' (wrong contract type)') + '</option>').join('');
+  // preselect the statute of the first verified finding for this contract, if any
+  const f = FINDINGS.find(x => x.contract === file);
+  if (f) { cs.value = f.finding.clause_id; st.value = f.finding.statute_id; document.getElementById('own-quote').value = f.finding.quote; }
+  else { document.getElementById('own-quote').value = c.clauses[0].text.slice(0, 80); }
+  document.getElementById('own-result').innerHTML = '';
+}
+function onClauseChange(){
+  const file = document.getElementById('own-contract').value;
+  const cid = document.getElementById('own-clause').value;
+  const f = DATA.cases.find(x => x.contract === file && x.finding.clause_id === cid);
+  if (f && f.recorded.verdict !== 'clause_corrected') document.getElementById('own-quote').value = f.finding.quote;
+  document.getElementById('own-result').innerHTML = '';
+}
+function selectedFinding(){
+  const file = document.getElementById('own-contract').value;
+  const cid = document.getElementById('own-clause').value;
+  return DATA.cases.find(x => x.contract === file && x.finding.clause_id === cid);
+}
+function loadExact(){
+  const f = selectedFinding();
+  if (!f) return;
+  document.getElementById('own-quote').value = f.finding.quote;
+  document.getElementById('own-statute').value = f.finding.statute_id;
+  runOwn();
+}
+function loadFake(){
+  const q = document.getElementById('own-quote').value;
+  let f = q.replace('3개월', '6개월').replace('3 months', '6 months').replace('7일', '3일').replace('7 days', '3 days').replace('30일', '7일').replace('30 days', '7 days');
+  if (f === q) f = q + ' (추가 조항)';
+  document.getElementById('own-quote').value = f;
+  runOwn();
+}
+function runOwn(){
+  const file = document.getElementById('own-contract').value;
+  const c = DATA.contracts[file];
+  const cid = document.getElementById('own-clause').value;
+  const sid = document.getElementById('own-statute').value;
+  const quote = document.getElementById('own-quote').value;
+  const qc = verifyQuote(quote, cid, c.clauses);
+  const st = checkStatute(sid, c.type);
+  const rec = DATA.cases.find(x => x.contract === file && x.finding.clause_id === cid && normalize(x.finding.quote) === normalize(quote));
+  let h = '<div class="gates">';
+  let qcls = qc.ok ? (qc.status === 'clause_corrected' ? 'warn' : 'good') : 'bad';
+  let qlabel = qc.ok ? (qc.status === 'clause_corrected' ? 'CORRECTED' : 'PASS') : 'BLOCKED';
+  let qmsg = '<span class="code">' + esc(qc.status) + '</span> — ' + esc(qc.message);
+  if (qc.ok) qmsg += '<br>offsets: <b>' + qc.start + '–' + qc.end + '</b> in clause ' + esc(qc.clause_id);
+  h += gateCard('Gate 1 · Exact quote (live)', qlabel, qcls, qc.status, qmsg);
+  let scls = st.ok ? 'good' : 'bad';
+  let smsg = '<span class="code">' + esc(sid) + '</span> — ' + esc(st.message);
+  if (st.ok && st.statute) smsg += '<br>' + esc(st.statute.law) + ' ' + esc(st.statute.article) + ' (' + esc(st.statute.title) + ')';
+  h += gateCard('Gate 2 · Curated statute (live)', st.ok ? 'PASS' : 'BLOCKED', scls, sid, smsg);
+  let fcls = 'muted', flabel = 'NOT RUN HERE';
+  let fhead = 'Future AGI faithfulness judge';
+  let fmsg = 'In the agent this gate runs only after Gates 1 and 2 pass: <code>fi.evals.evaluate("faithfulness", model="gemini/…", augment=True)</code>. Run <code>python -m contract_guard serve</code> for a live scored review.';
+  if (qc.ok && st.ok && rec && rec.recorded.faithfulness_score !== null) {
+    const sc = rec.recorded.faithfulness_score;
+    fcls = sc >= THRESHOLD ? 'good' : 'bad'; flabel = sc >= THRESHOLD ? 'PASS (recorded)' : 'BLOCKED (recorded)';
+    fhead = 'recorded score ' + sc + ' / threshold ' + THRESHOLD;
+    fmsg = 'This exact claim is in the real run (' + esc(rec.id) + '), so its recorded Future AGI score is shown. It is not recomputed in the browser.';
+  } else if (!qc.ok || !st.ok) {
+    fhead = 'skipped — deterministic gate failed'; fmsg = 'The agent blocks this claim before spending a Future AGI judge call.';
+  }
+  h += gateCard('Gate 3 · Faithfulness', flabel, fcls, fhead, fmsg) + '</div>';
+  let verdict, vcls;
+  if (!qc.ok || !st.ok) { verdict = '✕ BLOCKED at the deterministic gate — never reaches the judge'; vcls = 'blocked'; }
+  else if (rec && rec.recorded.faithfulness_score !== null && rec.recorded.faithfulness_score < THRESHOLD) { verdict = '✕ BLOCKED — recorded faithfulness below threshold'; vcls = 'blocked'; }
+  else if (rec && rec.recorded.faithfulness_score !== null) { verdict = '✓ VERIFIED (live gates + recorded faithfulness ' + rec.recorded.faithfulness_score + ')'; vcls = 'ok'; }
+  else { verdict = '→ PASSES the live deterministic gates — would now go to the Future AGI faithfulness judge'; vcls = 'corrected'; }
+  h += '<div class="verdict ' + vcls + '"><span>' + verdict + '</span></div>';
+  const foundClause = qc.ok && qc.clause_id ? qc.clause_id : cid;
+  h += '<div class="clausebox">' + highlightClause(file, foundClause, qc) + '</div>';
+  document.getElementById('own-result').innerHTML = h;
+}
+
+document.getElementById('own-contract').innerHTML = Object.values(DATA.contracts).map(c => '<option value="' + esc(c.filename) + '">' + esc(c.filename) + '</option>').join('');
+onContractChange();
+renderSuite();
+renderFindings();
+runAll();
+</script>
+</body></html>

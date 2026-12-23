@@ -30,7 +30,7 @@ from contract_guard.agent import ContractGuard, detect_language          # noqa:
 from contract_guard.clauses import split_contract                         # noqa: E402
 from contract_guard.llm import get_client, baseline_scan, DEFAULT_MODEL   # noqa: E402
 from contract_guard.report import (render_markdown, render_report_html, render_index_html,
-                                   render_suite_html, render_baseline_html)  # noqa: E402
+                                   render_suite_html, render_baseline_html, demo_nav)  # noqa: E402
 from contract_guard.tracing import start_tracing, render_trace_html       # noqa: E402
 from contract_guard.verifier import Verifier, load_statutes               # noqa: E402
 
@@ -101,7 +101,8 @@ def step_guarded(fnames, verifier, client, max_repair_rounds=2):
         report = guard.review(text, filename=fname, contract_type=ctype, language=lang, run_label="eval")
         tracer.flush()
         spans = list(tracer.collector.spans)
-        trace_html = render_trace_html(spans, title=f"Contract Guard — Future AGI trace — {fname}")
+        trace_html = render_trace_html(spans, title=f"Contract Guard — Future AGI trace — {fname}",
+                                       nav_html=demo_nav("trace", report_href=f"report_{slug}.html"))
         tracer.shutdown()
 
         gold_clauses = set(gold["risky_clauses"])
@@ -113,7 +114,9 @@ def step_guarded(fnames, verifier, client, max_repair_rounds=2):
             "extra": sorted(verified_clauses - gold_clauses),
             "recall": round(len(gold_clauses & verified_clauses) / len(gold_clauses), 3),
         }
-        report_html = render_report_html(report, trace_html="", title=f"Contract Guard — {fname}")
+        report_html = render_report_html(report, trace_html="", title=f"Contract Guard — {fname}",
+                                          nav_html=demo_nav("report", report_href=f"report_{slug}.html"),
+                                          trace_href=f"trace_{slug}.html")
         (CACHE / f"guarded_{slug}.json").write_text(json.dumps({"report": report, "spans": spans}, ensure_ascii=False), encoding="utf-8")
         (CACHE / f"report_{slug}.html").write_text(report_html, encoding="utf-8")
         (CACHE / f"trace_{slug}.html").write_text(trace_html, encoding="utf-8")

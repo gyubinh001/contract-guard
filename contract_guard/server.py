@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 from .agent import ContractGuard, detect_language
 from .clauses import split_contract
 from .llm import get_client
-from .report import render_report_html, render_markdown
+from .report import render_report_html, render_markdown, nav_bar
 from .tracing import start_tracing, render_trace_html
 from .verifier import Verifier, load_statutes
 
@@ -23,6 +23,21 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "samples"
 _RESULTS: dict[str, dict] = {}
 _LOCK = threading.Lock()
+MAX_BODY = 400_000  # a pasted contract, not an upload endpoint
+
+
+def resolve_sample(name: str) -> Path | None:
+    """Return a sample.txt path inside samples/, or None (rejects traversal)."""
+    if not name or "/" in name or "\\" in name or name.startswith("."):
+        return None
+    fp = (SAMPLES / name).resolve()
+    try:
+        fp.relative_to(SAMPLES.resolve())
+    except ValueError:
+        return None
+    if not fp.is_file() or fp.suffix != ".txt":
+        return None
+    return fp
 
 UI = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contract Guard — live</title>
@@ -104,8 +119,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, UI.encode("utf-8"))
         if path.startswith("/api/sample/"):
             name = path[len("/api/sample/"):]
-            fp = SAMPLES / name
-            if not fp.exists() or fp.suffix != ".txt":
+            fp = resolve_sample(name)
+            if fp is None:
                 return self._send(404, b"not found", "text/plain")
             return self._send(200, fp.read_text(encoding="utf-8").encode("utf-8"), "text/plain; charset=utf-8")
         if path.startswith("/result/"):
@@ -133,7 +148,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, b"not found", "text/plain")
         try:
             length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > MAX_BODY:
+                return self._send(413, json.dumps({"error": f"body must be 1–{MAX_BODY} bytes"}).encode("utf-8"),
+                                  "application/json; charset=utf-8")
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("expected a JSON object")
             text = str(payload.get("text", ""))
             if not text.strip():
                 raise ValueError("empty contract")
@@ -150,14 +170,11 @@ class Handler(BaseHTTPRequestHandler):
             spans = list(tracer.collector.spans)
             tracer.shutdown()
             trace_html = render_trace_html(spans, title="Contract Guard — Future AGI trace — live review")
-            html_page = render_report_html(report, trace_html="",
-                                           title="Contract Guard — live review")
             rid = uuid.uuid4().hex[:10]
-            # link trace page + markdown
-            linkbar = (f"<div style='max-width:1240px;margin:0 auto;padding:0 22px 40px;font-size:14px'>"
-                       f"<a href='/trace/{rid}'>Open Future AGI trace →</a> · "
-                       f"<a href='/report.md/{rid}'>report.md</a></div>")
-            html_page = html_page.replace("</div></body></html>", "</div>" + linkbar + "</body></html>")
+            nav_html = nav_bar("← New review", "/", [("Open Future AGI trace →", f"/trace/{rid}"),
+                                                      ("report.md", f"/report.md/{rid}")])
+            html_page = render_report_html(report, trace_html="", title="Contract Guard — live review",
+                                           nav_html=nav_html, trace_href=f"/trace/{rid}")
             with _LOCK:
                 _RESULTS[rid] = {"report": report, "report_html": html_page, "trace_html": trace_html,
                                  "md": render_markdown(report)}

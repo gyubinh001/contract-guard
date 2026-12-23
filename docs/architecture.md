@@ -1,5 +1,7 @@
 # Architecture & design notes
 
+![Contract Guard architecture](architecture.svg)
+
 ## Goal
 
 Generate contract-risk warnings that a reader can check in one glance:
@@ -50,8 +52,10 @@ The baseline is a typical single-shot prompt: *"Review the contract and list unf
 ## Evaluation
 
 - `eval/run_eval.py --step guarded|baseline|suite|finalize` caches under `eval/cache/`.
-- `eval/verifier_cases.json`: 18 cases (6 valid, 2 misattributed, 2 fabricated, 1 paraphrased, 1 too-short, 2 bad statute, 2 overstated, 1 contradicted, 1 wrong-statute reasoning).
+- `eval/verifier_cases.json`: 18 cases (6 valid, 2 misattributed, 2 fabricated, 1 paraphrased, 1 too-short, 2 bad statute, 2 overstated, 1 contradicted, 1 wrong-statute reasoning). `tests/test_red_team.py` replays all 18 offline using the recorded Faithfulness score, and asserts that a deterministic failure never calls the judge.
 - `docs/eval-results.md` is regenerated from `eval/results.json`.
+- `docs/demo/verifier.html` is built by `tools/build_verifier_page.py`; its JavaScript mirrors `clauses.py::normalize_with_map` and `verify_quote`, so judges can run the deterministic gates live in the browser.
+- `tools/rebuild_static_demo.py` re-renders `docs/demo/` from `eval/cache/` without any API calls.
 
 ## Known limits
 

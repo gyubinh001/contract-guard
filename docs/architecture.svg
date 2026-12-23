@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">Contract Guard architecture</title>
+  <desc id="desc">Contract text is split into clauses, scanned by Gemini for candidate risky clauses, then every candidate must pass three gates: exact quote with character offsets, curated statute match, and Future AGI faithfulness eval at threshold 0.8. Failures go to a bounded repair loop; anything still failing is blocked and never shown. All steps are traced with Future AGI instrumentation.</desc>
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif; fill: #0f172a; }
+      .h { font-weight: 700; }
+      .m { fill: #475569; }
+      .s { font-size: 12.5px; }
+      .xs { font-size: 11.5px; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .blue { fill: #eff6ff; stroke: #60a5fa; }
+      .green { fill: #ecfdf5; stroke: #34d399; }
+      .amber { fill: #fffbeb; stroke: #fbbf24; }
+      .red { fill: #fef2f2; stroke: #f87171; }
+      .violet { fill: #f5f3ff; stroke: #a78bfa; }
+      .gate { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.5; }
+      .flow { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .flow-red { stroke: #ef4444; stroke-width: 2.2; fill: none; marker-end: url(#arrow-red); }
+      .flow-green { stroke: #10b981; stroke-width: 2.2; fill: none; marker-end: url(#arrow-green); }
+      .flow-blue { stroke: #3b82f6; stroke-width: 2.2; fill: none; marker-end: url(#arrow-blue); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="860" fill="#f8fafc"/>
+
+  <text x="42" y="48" class="t h" font-size="26">Contract Guard — architecture</text>
+  <text x="42" y="72" class="t m s">A contract-clause agent that only warns when its citation survives verification · Future AGI Hacks · Track 05</text>
+  <text x="1398" y="48" text-anchor="end" class="t h" font-size="14" fill="#2563eb">verify before you warn</text>
+
+  <!-- Input -->
+  <rect x="40" y="108" width="178" height="104" rx="14" class="box" filter="url(#shadow)"/>
+  <text x="58" y="136" class="t h" font-size="15">Contract text</text>
+  <text x="58" y="158" class="t m s">Korean or English</text>
+  <text x="58" y="176" class="t m s">employment / lease</text>
+  <text x="58" y="194" class="t m xs">samples/*.txt</text>
+
+  <!-- Splitter -->
+  <rect x="258" y="108" width="196" height="104" rx="14" class="box" filter="url(#shadow)"/>
+  <text x="276" y="136" class="t h" font-size="15">split_contract()</text>
+  <text x="276" y="158" class="t m s">제N조 / Article N</text>
+  <text x="276" y="176" class="t m s">clause id · title</text>
+  <text x="276" y="194" class="t m s">start / end offsets</text>
+
+  <!-- Scanner -->
+  <rect x="496" y="108" width="270" height="104" rx="14" class="blue" filter="url(#shadow)"/>
+  <text x="514" y="136" class="t h" font-size="15">agent.scan · Gemini</text>
+  <text x="514" y="158" class="t m s">gemini-3.5-flash-lite</text>
+  <text x="514" y="176" class="t m s">candidate findings: clause_id, quote,</text>
+  <text x="514" y="194" class="t m s">statute_id, explanation</text>
+
+  <!-- Tracing ribbon right of scanner -->
+  <rect x="806" y="108" width="298" height="104" rx="14" class="violet" filter="url(#shadow)"/>
+  <text x="822" y="133" class="t h" font-size="13.5">Future AGI tracing · every step</text>
+  <text x="822" y="151" class="t xs">fi-instrumentation-otel · traceai-google-genai</text>
+  <text x="822" y="168" class="t xs">ai-evaluation spans nested per finding</text>
+  <text x="822" y="185" class="t m xs">→ trace.json / trace.html</text>
+  <text x="822" y="201" class="t m xs">25 / 29 / 63 spans on the 3 runs</text>
+
+  <!-- arrows top -->
+  <path d="M218 160 H250" class="flow"/>
+  <path d="M454 160 H488" class="flow"/>
+  <path d="M631 212 V252" class="flow-blue"/>
+
+  <!-- Verifier container -->
+  <rect x="300" y="254" width="800" height="254" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="2" filter="url(#shadow)"/>
+  <text x="326" y="286" class="t h" font-size="17">Verifier — the model never decides its own grounding</text>
+  <text x="326" y="306" class="t m s">All three gates must pass. Deterministic checks run first, so a bad quote or statute costs no LLM judge call.</text>
+
+  <!-- Gate 1 -->
+  <rect x="324" y="326" width="236" height="126" rx="12" class="gate"/>
+  <text x="340" y="352" class="t h" font-size="14">Gate 1 · Exact quote</text>
+  <text x="340" y="373" class="t m s">Python str.find after NFKC +</text>
+  <text x="340" y="391" class="t m s">whitespace normalisation.</text>
+  <text x="340" y="411" class="t m s">Quote must be a verbatim substring</text>
+  <text x="340" y="429" class="t m s">of the cited clause; offsets in code.</text>
+  <text x="340" y="445" class="t xs" fill="#dc2626">fail → quote_not_found / too_short</text>
+
+  <!-- Gate 2 -->
+  <rect x="582" y="326" width="236" height="126" rx="12" class="gate"/>
+  <text x="598" y="352" class="t h" font-size="14">Gate 2 · Curated statute</text>
+  <text x="598" y="373" class="t m s">21 Korean statute articles</text>
+  <text x="598" y="391" class="t m s">(statutes.json, law.go.kr source).</text>
+  <text x="598" y="411" class="t m s">ID must exist and match the</text>
+  <text x="598" y="429" class="t m s">contract type (employment / lease).</text>
+  <text x="598" y="445" class="t xs" fill="#dc2626">fail → statute_invalid</text>
+
+  <!-- Gate 3 -->
+  <rect x="840" y="326" width="236" height="126" rx="12" class="gate"/>
+  <text x="856" y="352" class="t h" font-size="14">Gate 3 · Faithfulness</text>
+  <text x="856" y="373" class="t m s">Future AGI ai-evaluation:</text>
+  <text x="856" y="391" class="t m s">evaluate("faithfulness",</text>
+  <text x="856" y="409" class="t m s">model="gemini/…", augment=True)</text>
+  <text x="856" y="429" class="t m s">against quote + statute, threshold 0.8</text>
+  <text x="856" y="445" class="t xs" fill="#dc2626">2-call confirm on low score → block</text>
+
+  <!-- small arrows between gates -->
+  <path d="M560 388 H576" class="flow"/>
+  <path d="M818 388 H834" class="flow"/>
+
+  <!-- decision note -->
+  <text x="326" y="482" class="t s" fill="#047857"><tspan class="h">PASS all three</tspan> → a verified warning with the highlighted quote, statute article and checked explanation.</text>
+
+  <!-- Repair box -->
+  <rect x="430" y="548" width="380" height="92" rx="14" class="amber" filter="url(#shadow)"/>
+  <text x="450" y="576" class="t h" font-size="15">agent.repair · max 2 rounds</text>
+  <text x="450" y="597" class="t m s">judge's reason + closest clause span go back to the model</text>
+  <text x="450" y="614" class="t m s">→ rewrites explanation, re-runs all three gates</text>
+  <text x="450" y="631" class="t xs m">dropped finding → treated as blocked</text>
+  <path d="M430 570 H330 V540" class="flow-red"/>
+  <text x="338" y="562" class="t xs" fill="#dc2626">fail</text>
+  <path d="M636 548 V516" class="flow-blue"/>
+  <text x="646" y="538" class="t xs" fill="#2563eb">re-verify</text>
+
+  <!-- Verified box -->
+  <rect x="1132" y="318" width="268" height="118" rx="14" class="green" filter="url(#shadow)"/>
+  <text x="1152" y="346" class="t h" font-size="15">Verified warnings</text>
+  <text x="1152" y="368" class="t m s">quote highlighted by offsets</text>
+  <text x="1152" y="386" class="t m s">+ statute article</text>
+  <text x="1152" y="404" class="t m s">+ faithfulness ≥ 0.8</text>
+  <text x="1152" y="423" class="t xs m">14 / 14 gold risky clauses (recall 1.0)</text>
+  <path d="M1100 386 H1124" class="flow-green"/>
+  <text x="1101" y="410" class="t xs" fill="#047857">PASS</text>
+
+  <!-- Blocked box -->
+  <rect x="1132" y="470" width="268" height="106" rx="14" class="red" filter="url(#shadow)"/>
+  <text x="1152" y="498" class="t h" font-size="15">Blocked by the verifier</text>
+  <text x="1152" y="520" class="t m s">failed quote / statute / faithfulness</text>
+  <text x="1152" y="538" class="t m s">kept with full attempt trail</text>
+  <text x="1152" y="558" class="t xs h" fill="#b91c1c">never rendered as a warning</text>
+  <path d="M810 570 H1100 V540 H1124" class="flow-red"/>
+  <text x="1002" y="562" class="t xs" fill="#dc2626">still failing</text>
+
+  <!-- Right results card -->
+  <rect x="1132" y="108" width="268" height="182" rx="14" class="box" filter="url(#shadow)"/>
+  <text x="1152" y="136" class="t h" font-size="15">Measured on 3 real runs</text>
+  <text x="1152" y="162" class="t s"><tspan class="h" fill="#047857">14 / 14</tspan> gold risky clauses verified</text>
+  <text x="1152" y="184" class="t s"><tspan class="h" fill="#047857">5</tspan> claims repaired after eval feedback</text>
+  <text x="1152" y="206" class="t s"><tspan class="h" fill="#047857">1.000</tspan> mean &amp; min faithfulness</text>
+  <text x="1152" y="228" class="t s">Baseline single-shot: <tspan class="h" fill="#b91c1c">3 / 14</tspan> (0.357)</text>
+  <text x="1152" y="250" class="t s">Red-team verifier set: <tspan class="h" fill="#047857">18 / 18</tspan></text>
+  <text x="1152" y="272" class="t m xs">10 blocked · 2 auto-corrected · 6 valid verified</text>
+
+  <!-- Footer strip -->
+  <rect x="40" y="676" width="1360" height="134" rx="16" class="box"/>
+  <text x="64" y="708" class="t h" font-size="16">How this meets the judging criteria</text>
+  <text x="64" y="734" class="t s"><tspan class="h">Real problem, real value (25%)</tspan> — Korean workers &amp; tenants; real statutes; real clauses.</text>
+  <text x="64" y="756" class="t s"><tspan class="h">Works live (25%)</tspan> — real Gemini runs + 2:34 narrated demo + local web demo + browser verifier playground.</text>
+  <text x="64" y="778" class="t s"><tspan class="h">Doesn't hallucinate (25%)</tspan> — three gates, fail-closed block list, bounded repair, 18-case red-team set.</text>
+  <text x="64" y="800" class="t s"><tspan class="h">Agent design (25%)</tspan> — scanner → deterministic tools → repair loop → block; human decides, never legal advice.</text>
+
+  <text x="860" y="708" class="t h" font-size="16">Bonus (+10): Future AGI tracing &amp; evals</text>
+  <text x="860" y="734" class="t s">• faithfulness eval on every candidate and every repair</text>
+  <text x="860" y="756" class="t s">• OTel trace of one full run, step by step (25–63 spans)</text>
+  <text x="860" y="778" class="t s">• one thing fixed because an eval showed it: 2-call judge confirm</text>
+  <text x="860" y="800" class="t s">  (noisy 0.0→1.0) + repair prompt now explains clause + statute</text>
+
+  <text x="42" y="838" class="t m xs">Repo: github.com/gyubinh001/contract-guard · Live demo: gyubinh001.github.io/contract-guard/ · Demo video: youtu.be/aV0Q0Qz6iBk · Not legal advice.</text>
+</svg>

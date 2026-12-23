@@ -176,7 +176,8 @@ def _flatten(roots: list[dict]) -> list[dict]:
     return out
 
 
-def render_trace_html(spans: list[dict], title: str = "Contract Guard — Future AGI trace") -> str:
+def render_trace_html(spans: list[dict], title: str = "Contract Guard — Future AGI trace",
+                      nav_html: str = "") -> str:
     roots = build_tree(spans)
     flat = _flatten(roots)
     if not flat:
@@ -229,7 +230,11 @@ def render_trace_html(spans: list[dict], title: str = "Contract Guard — Future
  .attrs{{display:flex;flex-wrap:wrap;gap:4px 10px;color:#94a5ca;font-size:11px}}
  .kv{{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
  .k{{color:#6b7ba3;margin-right:3px}}
+ .cg-nav{{display:flex;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;align-items:center;background:#131b33;border:1px solid #26314f;border-radius:12px;padding:9px 14px;margin:0 0 18px;font-size:13px;line-height:1.4}}
+ .cg-nav a{{color:#cfe0ff;text-decoration:none}} .cg-nav a:hover{{text-decoration:underline}}
+ .cg-nav .brand{{color:#fff;font-weight:700;margin-right:12px}} .cg-nav .links{{display:flex;gap:6px 14px;flex-wrap:wrap}}
 </style></head><body>
+{nav_html}
 <h1>{html.escape(title)}</h1>
 <p class="sub">Future AGI <code>fi-instrumentation-otel</code> + <code>traceai-google-genai</code> · {span_count} spans · trace id <code>{html.escape(str(flat[0][1].get('trace_id')))}</code></p>
 <div class="legend"><span><i class="dot" style="background:#4f7cff"></i>agent step</span>

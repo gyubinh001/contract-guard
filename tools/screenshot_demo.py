@@ -22,15 +22,17 @@ CHROME = os.environ.get(
     "/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell",
 )
 
+# (source page, output png, optional action)
 PAGES = [
-    ("index.html", "index.png", 900),
-    ("report_ko_employment.html", "report_ko_employment.png", 1500),
-    ("report_ko_lease.html", "report_ko_lease.png", 1500),
-    ("report_en_employment.html", "report_en_employment.png", 1500),
-    ("trace_en_employment.html", "trace_en_employment.png", 1700),
-    ("trace_ko_employment.html", "trace_ko_employment.png", 1400),
-    ("verifier_suite.html", "verifier_suite.png", 1700),
-    ("baseline.html", "baseline.png", 1200),
+    ("index.html", "index.png", None),
+    ("verifier.html", "verifier_playground.png", "click:A1"),
+    ("report_ko_employment.html", "report_ko_employment.png", None),
+    ("report_ko_lease.html", "report_ko_lease.png", None),
+    ("report_en_employment.html", "report_en_employment.png", None),
+    ("trace_en_employment.html", "trace_en_employment.png", None),
+    ("trace_ko_employment.html", "trace_ko_employment.png", None),
+    ("verifier_suite.html", "verifier_suite.png", None),
+    ("baseline.html", "baseline.png", None),
 ]
 
 
@@ -39,11 +41,14 @@ def main() -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         page = browser.new_page(viewport={"width": 1360, "height": 900}, device_scale_factor=1)
-        for src, dst, height in PAGES:
-            page.set_viewport_size({"width": 1360, "height": height})
+        for src, dst, action in PAGES:
             page.goto(f"file://{DEMO / src}")
-            page.wait_for_timeout(350)
-            page.screenshot(path=str(OUT / dst), full_page=False)
+            page.wait_for_timeout(400)
+            if action and action.startswith("click:"):
+                label = action.split(":", 1)[1]
+                page.click(f"button.case-btn:has-text(\"{label}\")")
+                page.wait_for_timeout(250)
+            page.screenshot(path=str(OUT / dst), full_page=True)
             print(dst, page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"))
         browser.close()
     return 0

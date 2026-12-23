@@ -2,9 +2,11 @@
 
 **A contract-clause agent that only warns you when its citation survives verification.**
 
-Future AGI Hacks 2026 · **Track 05 — Research and knowledge work** · Theme: *AI agents hallucinate. Build ones that don't.*
+Future AGI Hacks 2026–2027 · **Track 05 — Research and knowledge work** · Theme: *AI agents hallucinate. Build ones that don't.*
 
-Live static demo (real runs): **https://gyubinh001.github.io/contract-guard/**
+**▶ Demo video (2:34, narrated): https://youtu.be/aV0Q0Qz6iBk** · **Live demo: https://gyubinh001.github.io/contract-guard/** · **Interactive verifier: https://gyubinh001.github.io/contract-guard/demo/verifier.html**
+
+![Contract Guard architecture](docs/architecture.svg)
 
 Contract Guard reads a Korean or English consumer contract (employment or housing lease), asks Gemini for risky clauses, and then **refuses to show any warning unless three checks pass**:
 
@@ -30,7 +32,7 @@ Three contracts (Korean employment, Korean housing lease, English employment; 14
 | Repaired after eval feedback | 0 (no repair step) | **5** |
 | Gold risky-clause recall | — | **100%** (14/14) |
 
-**Verifier red-team set: 18 / 18 behaved as expected.**
+**Verifier red-team set: 18 / 18 behaved as expected.** (You can re-run the deterministic gates for all 18 cases live in your browser at [the interactive verifier](https://gyubinh001.github.io/contract-guard/demo/verifier.html) — no key, no network calls.)
 
 | Case type | n | Result |
 |---|---|---|
@@ -53,12 +55,26 @@ Three contracts (Korean employment, Korean housing lease, English employment; 14
 
 ---
 
+## How this maps to the judging criteria
+
+| Criterion | Weight | Where to look |
+|---|---|---|
+| **Real problem, real value** | 25% | Korean workers and tenants; 21 curated statute articles from 근로기준법 · 주택임대차보호법 · 상가건물 임대차보호법 (`contract_guard/statutes.json`, law.go.kr source per article); 3 realistic contracts with gold risky clauses (`samples/gold.json`). |
+| **Works live** | 25% | **2:34 narrated demo** ([YouTube](https://youtu.be/aV0Q0Qz6iBk), `docs/demo.mp4`); static pages rendered from the real runs; local live web demo (`python -m contract_guard serve`); **interactive browser verifier** that re-runs the deterministic gates on the 18 red-team cases with zero credentials ([verifier.html](https://gyubinh001.github.io/contract-guard/demo/verifier.html)). |
+| **Doesn't hallucinate** | 25% | Three fail-closed gates (exact substring + offsets → curated statute → Future AGI `ai-evaluation` faithfulness ≥ 0.8), bounded repair loop, and a **blocked** list never shown as a warning. Red-team **18 / 18** (10 blocked, 2 auto-corrected, 6 verified); baseline 3 / 14 vs Contract Guard **14 / 14**. |
+| **Agent design** | 25% | `split_contract` → `agent.scan` (Gemini) → deterministic verifier tools → feedback-driven `agent.repair` (max 2 rounds) → re-verify or fail-closed block. Every step is an OTel span (25 / 29 / 63 spans per run). The agent takes no action on a contract; every warning is a review aid for a human — *not legal advice*. |
+| **Bonus: Future AGI tracing & evals** | +10 | `ai-evaluation` faithfulness on every candidate and every repair; `fi-instrumentation-otel` + `traceai-google-genai` trace of every full run, shown in the trace pages and the demo video. One thing fixed because an eval showed it wrong: judge noise (0.0 → 1.0 on retry) → two-call confirmation (17/18 → 18/18), and the repair prompt now explains clause + statute. |
+
 ## Demo video & screenshots
 
-- **2:34 English demo video** (narrated): [`docs/demo.mp4`](docs/demo.mp4)
+- **2:34 English demo video** (narrated, public): **[https://youtu.be/aV0Q0Qz6iBk](https://youtu.be/aV0Q0Qz6iBk)** · local copy [`docs/demo.mp4`](docs/demo.mp4)
 - Report page — exact quotes highlighted, verification badges, repair trail:
 
   ![Contract Guard report](docs/screenshots/report_en_employment.png)
+
+- **Interactive verifier** — deterministic quote + statute gates run live in the browser on the 18 red-team cases and your own quote:
+
+  ![Interactive verifier](docs/screenshots/verifier_playground.png)
 
 - Future AGI trace — `fi-instrumentation-otel` + `traceai-google-genai` spans around every Gemini call and faithfulness eval:
 
@@ -156,17 +172,22 @@ contract_guard/
   statutes.json    21 curated Korean statute excerpts (근로기준법 · 주택임대차보호법 · 상가건물 임대차보호법)
 samples/           3 synthetic contracts + gold.json (expected risky clauses)
 eval/              run_eval.py, verifier_cases.json (18 red-team cases), results.json, cache/, runs/
-tests/             18 offline unit tests (quote matcher, offsets, statute checks, verifier decisions)
+tests/             28 offline unit tests (quote matcher, offsets, statute checks, verifier decisions,
+                   18-case red-team regression, report/nav rendering, server input validation)
 docs/
   eval-results.md  full tables
   architecture.md  design notes, failure modes, decisions
+  architecture.svg  one-page architecture + judging-criteria map
   submission.md    submission checklist answers (track, stack, problem, hallucination paragraph, links)
   demo-script.md   2–3 minute English demo video script
   demo.mp4         rendered 2:34 demo video (English narration)
   screenshots/     PNG captures of the demo pages
   demo/            static pages rendered from the real runs (GitHub Pages)
+    verifier.html  interactive verifier: runs the deterministic gates live in the browser
 tools/
-  screenshot_demo.py   re-capture docs/screenshots from docs/demo
+  screenshot_demo.py    re-capture docs/screenshots from docs/demo
+  build_verifier_page.py  regenerate docs/demo/verifier.html from the real cases
+  rebuild_static_demo.py  re-render docs/demo/ from eval/cache without API calls
 ```
 
 ## Limitations & honest notes

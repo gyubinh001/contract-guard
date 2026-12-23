@@ -8,9 +8,45 @@ from typing import Optional
 
 RISK_LABEL = {"high": "HIGH", "medium": "MEDIUM", "low": "LOW"}
 
+REPO_URL = "https://github.com/gyubinh001/contract-guard"
+SITE_URL = "https://gyubinh001.github.io/contract-guard"
+VIDEO_URL = "https://youtu.be/aV0Q0Qz6iBk"
+DEMO_URL = f"{SITE_URL}/demo/"
+VERIFIER_URL = f"{DEMO_URL}verifier.html"
+
+NAV_CSS = """
+ .cg-nav{display:flex;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;align-items:center;background:#0b1020;color:#e8ecf8;border:1px solid #26314f;border-radius:12px;padding:9px 14px;margin:0 0 18px;font-size:13px;line-height:1.4}
+ .cg-nav a{color:#cfe0ff;text-decoration:none} .cg-nav a:hover{text-decoration:underline}
+ .cg-nav .brand{color:#fff;font-weight:700;margin-right:12px} .cg-nav .links{display:flex;gap:6px 14px;flex-wrap:wrap}
+"""
+
 
 def _e(s) -> str:
     return html.escape(str(s if s is not None else ""))
+
+
+def nav_bar(brand_label: str, brand_href: str, links: list[tuple[str, str]]) -> str:
+    """A compact top navigation bar that works on both the dark and light pages."""
+    items = "".join(f"<a href='{_e(href)}'>{_e(label)}</a>" for label, href in links)
+    return (f"<nav class='cg-nav'><a class='brand' href='{_e(brand_href)}'>{_e(brand_label)}</a>"
+            f"<span class='links'>{items}</span></nav>")
+
+
+def demo_nav(active: str = "index", report_href: Optional[str] = None) -> str:
+    """Navigation shared by the static demo pages (docs/demo/)."""
+    links: list[tuple[str, str]] = []
+    if active != "index":
+        links.append(("Index", "index.html"))
+    if report_href:
+        links.append(("Report", report_href))
+    if active != "verifier":
+        links.append(("Interactive verifier", "verifier.html"))
+    if active != "suite":
+        links.append(("Red-team suite", "verifier_suite.html"))
+    if active != "baseline":
+        links.append(("Baseline", "baseline.html"))
+    links.extend([("▶ Demo video", VIDEO_URL), ("GitHub", REPO_URL)])
+    return nav_bar("← Contract Guard", "index.html", links)
 
 
 def render_markdown(report: dict) -> str:
@@ -82,7 +118,8 @@ def highlight_contract(text: str, spans: list[dict]) -> str:
     return "".join(pieces)
 
 
-def render_report_html(report: dict, trace_html: Optional[str] = None, title: Optional[str] = None) -> str:
+def render_report_html(report: dict, trace_html: Optional[str] = None, title: Optional[str] = None,
+                       nav_html: str = "", trace_href: Optional[str] = None) -> str:
     c = report["contract"]
     s = report["stats"]
     marks = []
@@ -177,12 +214,16 @@ def render_report_html(report: dict, trace_html: Optional[str] = None, title: Op
  ul.reasons{{margin:6px 0;padding-left:18px;font-size:12.5px;color:#b42318}}
  .blocked .trail{{margin-top:6px}}
  .foot{{color:var(--mut);font-size:12px;margin-top:24px}}
+ .trace-link{{display:inline-block;margin-top:4px;background:#101828;color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600}}
+{NAV_CSS}
 </style></head><body><div class="wrap">
+{nav_html}
 <div class="top">
  <div><div><span class="badge">Contract Guard</span><span class="badge" style="background:#2e5bff">Future AGI Hacks · Track 05</span></div>
  <h1>Citation-verified contract review</h1>
  <p class="sub">{_e(c['filename'])} · {_e(c['type'])} contract · {_e(c['language'])} · {_e(report['models']['scanner'])} scanner · Future AGI <code>ai-evaluation</code> faithfulness judge ({_e(report['models']['judge'])})</p></div>
- <p class="sub">generated {_e(report['generated_at'])}</p>
+ <div style="text-align:right"><p class="sub">generated {_e(report['generated_at'])}</p>
+ {f'<a class="trace-link" href="{_e(trace_href)}">Open Future AGI trace →</a>' if trace_href else ''}</div>
 </div>
 <div class="chips">
  <div class="chip good"><b>{s['verified']}</b><span>verified warnings</span></div>
@@ -218,23 +259,54 @@ def render_index_html(reports: list[dict], meta: dict) -> str:
                     f"<td>{s['initial_candidates']}</td><td class='good'>{s['verified']}</td><td>{s['repaired']}</td>"
                     f"<td>{r['gold']['recall']}</td><td>{s['mean_faithfulness_verified']}</td>"
                     f"<td class='links'><a href='report_{_e(slug)}.html'>report</a> · <a href='trace_{_e(slug)}.html'>trace</a></td></tr>")
+    nav = nav_bar("Contract Guard", "#top", [
+        ("Interactive verifier", "verifier.html"),
+        ("Baseline", "baseline.html"),
+        ("Red-team suite", "verifier_suite.html"),
+        ("Architecture", "../architecture.svg"),
+        ("▶ Demo video", VIDEO_URL),
+        ("GitHub", REPO_URL),
+    ])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contract Guard — Future AGI Hacks</title><style>
 body{{margin:0;background:#0b1020;color:#e8ecf8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif}}
-.wrap{{max-width:1120px;margin:0 auto;padding:44px 24px 70px}}
+.wrap{{max-width:1120px;margin:0 auto;padding:30px 24px 70px}}
 .eyebrow{{color:#8fa0c8;letter-spacing:.12em;text-transform:uppercase;font-size:12px}}
-h1{{font-size:42px;letter-spacing:-.03em;margin:8px 0 10px}} .lead{{color:#b6c2e0;font-size:17px;max-width:860px}}
+h1{{font-size:42px;letter-spacing:-.03em;margin:8px 0 10px}} .lead{{color:#b6c2e0;font-size:17px;max-width:900px;line-height:1.55}}
+.cta{{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}}
+.cta a{{display:inline-block;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none}}
+.cta .primary{{background:#2e5bff;color:#fff}} .cta .secondary{{background:#131b33;color:#cfe0ff;border:1px solid #26314f}}
+.cta a:hover{{filter:brightness(1.12)}}
 .grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}}
 .stat{{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:14px 16px}} .stat b{{display:block;font-size:28px}} .stat span{{color:#8fa0c8;font-size:12px}}
 table{{width:100%;border-collapse:collapse;background:#131b33;border:1px solid #26314f;border-radius:14px;overflow:hidden}}
 th,td{{padding:11px 12px;border-bottom:1px solid #26314f;text-align:left;font-size:13.5px}} th{{color:#8fa0c8;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}}
 .good{{color:#7ee2a8}} .bad{{color:#ff9b8a}} .muted{{color:#8fa0c8;font-size:12px}}
 a{{color:#cfe0ff}} .cards{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}}
-.box{{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:18px}} .box h3{{margin:0 0 8px;font-size:16px}} .box p{{color:#b6c2e0;font-size:13.5px;margin:0 0 8px}}
-</style></head><body><div class="wrap">
-<div class="eyebrow">Future AGI Hacks 2026 · Track 05 · Research &amp; knowledge work</div>
+.box{{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:18px}} .box h3{{margin:0 0 8px;font-size:16px}} .box p{{color:#b6c2e0;font-size:13.5px;margin:0 0 8px;line-height:1.55}}
+.two{{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:28px;align-items:start}}
+@media(max-width:900px){{.two{{grid-template-columns:1fr}} .grid{{grid-template-columns:1fr 1fr}}}}
+.video{{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #26314f;background:#0f1730 url('demo_thumbnail.jpg') center/cover no-repeat}}
+.video a.play{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none}}
+.video a.play span{{background:rgba(11,16,32,.86);color:#fff;border:1px solid #4f7cff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700}}
+.video a.play:hover span{{background:#2e5bff}}
+.panel{{background:#131b33;border:1px solid #26314f;border-radius:14px;padding:18px}} .panel h2{{margin:0 0 10px;font-size:18px}}
+.gates{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}}
+.gate{{background:#0f1730;border:1px solid #26314f;border-radius:10px;padding:11px 12px}} .gate b{{display:block;font-size:13px;color:#fff}} .gate span{{font-size:12px;color:#8fa0c8;line-height:1.45;display:block;margin-top:3px}}
+pre{{background:#0f1730;border:1px solid #26314f;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12px;line-height:1.6;color:#cfe0ff}}
+.arch{{width:100%;border-radius:12px;border:1px solid #26314f;background:#fff;margin-top:10px}}
+.section{{margin-top:30px}}
+{NAV_CSS}
+</style></head><body id="top"><div class="wrap">
+{nav}
+<div class="eyebrow">Future AGI Hacks 2026–2027 · Track 05 · Research &amp; knowledge work</div>
 <h1>Contract Guard</h1>
 <p class="lead">A contract-clause agent that only warns you when its quote is an exact substring of the clause, its statute is from a curated reference, and a Future AGI <code>ai-evaluation</code> faithfulness judge scores its explanation as fully supported. Claims that fail are repaired and re-checked; anything still failing is blocked — never shown.</p>
+<div class="cta">
+ <a class="primary" href="{_e(VIDEO_URL)}" target="_blank" rel="noopener">▶ Watch the 2:34 demo</a>
+ <a class="secondary" href="verifier.html">Try the verifier in your browser →</a>
+ <a class="secondary" href="{_e(REPO_URL)}" target="_blank" rel="noopener">GitHub repo</a>
+</div>
 <div class="grid">
  <div class="stat"><b>{meta.get('verified', 0)}</b><span>verified warnings · 3 contracts</span></div>
  <div class="stat"><b>{meta.get('repaired', 0)}</b><span>claims repaired after eval feedback</span></div>
@@ -243,16 +315,43 @@ a{{color:#cfe0ff}} .cards{{display:grid;grid-template-columns:1fr 1fr;gap:14px;m
 </div>
 <h3 style="margin:24px 0 8px">Live run results</h3>
 <table><thead><tr><th>Contract</th><th>Raw candidates</th><th>Verified</th><th>Repaired</th><th>Gold recall</th><th>Mean faithfulness</th><th>Artifacts</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<div class="two">
+ <div class="panel">
+  <h2>Watch the demo (2:34, narrated)</h2>
+  <div class="video"><a class="play" href="{_e(VIDEO_URL)}" target="_blank" rel="noopener" aria-label="Watch the Contract Guard demo on YouTube"><span>▶ Watch on YouTube · 2:34</span></a></div>
+  <p class="muted" style="margin-top:8px">Live run → trace → repair → red-team set → baseline comparison. Also <a href="{_e(VIDEO_URL)}">on YouTube</a> · local file <code>docs/demo.mp4</code>.</p>
+ </div>
+ <div class="panel">
+  <h2>Three gates before any warning</h2>
+  <div class="gates">
+   <div class="gate"><b>1 · Exact quote</b><span>Deterministic substring search with character offsets in Python — never the model.</span></div>
+   <div class="gate"><b>2 · Curated statute</b><span>21 Korean statute articles in <code>statutes.json</code>, matched to the contract type.</span></div>
+   <div class="gate"><b>3 · Faithfulness</b><span>Future AGI <code>ai-evaluation</code> scores the explanation against quote + statute (≥ 0.8).</span></div>
+  </div>
+  <p class="muted">A failure goes back to the model with the judge's reason and the exact clause text (max 2 repair rounds). Still failing → <b>blocked</b>, never a warning.</p>
+  <p><a href="verifier.html"><b>Run the deterministic gates yourself in the browser →</b></a></p>
+ </div>
+</div>
 <div class="cards">
  <div class="box"><h3>Baseline vs Guarded</h3><p class="muted">Same 3 contracts, same verifier, same Future AGI judge</p>
  <p>Baseline single-shot reviewer: {meta.get('baseline_findings', 0)} findings, exact-quote rate <b>{meta.get('baseline_exact_rate', '—')}</b>, pass rate under the verifier <b>{meta.get('baseline_pass_rate', '—')}</b>, mean faithfulness <b>{meta.get('baseline_mean_faithfulness', '—')}</b>.</p>
  <p>Contract Guard: <b>{meta.get('verified', 0)}</b> verified warnings, <b>100%</b> exact quote &amp; curated statute, mean faithfulness <b>{meta.get('mean_faithfulness', '—')}</b>, <b>{meta.get('repaired', 0)}</b> repaired after the eval showed the first explanation was not fully supported.</p>
  <p><a href="baseline.html">Baseline findings, scored →</a></p></div>
  <div class="box"><h3>Verifier red-team set</h3><p>18 cases: 6 valid findings, 2 misattributed quotes (auto-corrected), 2 fabricated + 1 paraphrased quote, 1 too-short quote, 2 wrong/unknown statutes, 2 overstated explanations, 1 contradicted claim, 1 mismatched-statute reasoning.</p>
- <p><a href="verifier_suite.html">All 18 verifier verdicts →</a></p>
+ <p><a href="verifier_suite.html">All 18 verifier verdicts →</a> · <a href="verifier.html">try them live →</a></p>
  <p class="muted">Guarded runs blocked 0 claims because all {meta.get('repaired', 0)} failures were successfully repaired in the loop; the red-team set shows the blocking path ({meta.get('suite_blocked', 0)} blocked, {meta.get('suite_corrected', 0)} corrected).</p></div>
 </div>
-<p class="muted" style="margin-top:22px">Repo: <a href="https://github.com/gyubinh001/contract-guard">github.com/gyubinh001/contract-guard</a> · Agent: Future AGI <code>fi-instrumentation-otel</code> + <code>traceai-google-genai</code> + <code>ai-evaluation</code> · Not legal advice.</p>
+<div class="section panel">
+ <h2>Run it yourself</h2>
+ <p class="muted">Python 3.10+ and a free Gemini API key (Google AI Studio). No card, no paid API.</p>
+ <pre>python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # GEMINI_API_KEY=...
+python -m contract_guard serve            # live local demo → http://127.0.0.1:8765
+python -m unittest discover -s tests -t .  # offline tests</pre>
+ <p class="muted">Architecture and fidelity notes: <a href="../architecture.svg">architecture diagram</a> · <a href="{_e(REPO_URL)}#readme">README</a> · <a href="{_e(REPO_URL)}/blob/main/docs/submission.md">submission checklist</a></p>
+</div>
+<p class="muted" style="margin-top:22px">Repo: <a href="{_e(REPO_URL)}">github.com/gyubinh001/contract-guard</a> · Agent: Future AGI <code>fi-instrumentation-otel</code> + <code>traceai-google-genai</code> + <code>ai-evaluation</code> · Not legal advice.</p>
 </div></body></html>"""
 
 
@@ -272,9 +371,11 @@ body{{margin:0;background:#0b1020;color:#e8ecf8;font-family:-apple-system,BlinkM
 table{{width:100%;border-collapse:collapse;background:#131b33;border:1px solid #26314f;border-radius:14px;overflow:hidden;margin-top:18px}}
 th,td{{padding:9px 11px;border-bottom:1px solid #26314f;text-align:left;font-size:13px;vertical-align:top}} th{{color:#8fa0c8;font-size:11px;text-transform:uppercase;letter-spacing:.06em}}
 .good{{color:#7ee2a8}} .bad{{color:#ff9b8a}} .muted{{color:#8fa0c8;font-size:12px}} tr.detail td{{border-bottom:1px solid #26314f;padding-top:0}} q{{color:#cfe0ff;font-family:ui-monospace,Menlo,monospace;font-size:12px}}
+{NAV_CSS}
 </style></head><body><div class="wrap">
-<p><a href="index.html">← Contract Guard</a></p><h1>Verifier test set — {ss.get('passed_expected')} / {ss.get('total')} as expected</h1>
-<p class="lead">Each case is run through the real verifier: deterministic exact-quote check → statute check → Future AGI <code>ai-evaluation</code> faithfulness judge (threshold {results.get('faithfulness_threshold')}).</p>
+{demo_nav("suite")}
+<h1>Verifier test set — {ss.get('passed_expected')} / {ss.get('total')} as expected</h1>
+<p class="lead">Each case is run through the real verifier: deterministic exact-quote check → statute check → Future AGI <code>ai-evaluation</code> faithfulness judge (threshold {results.get('faithfulness_threshold')}). <a href="verifier.html">Run the deterministic gates for these 18 cases live in your browser →</a></p>
 <table><thead><tr><th>ID</th><th>Attack</th><th>Expect</th><th>Verdict</th><th>Codes</th><th>Faith.</th><th>Statute</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 </div></body></html>"""
 
@@ -295,8 +396,10 @@ body{{margin:0;background:#0b1020;color:#e8ecf8;font-family:-apple-system,BlinkM
 table{{width:100%;border-collapse:collapse;background:#131b33;border:1px solid #26314f;border-radius:14px;overflow:hidden;margin-top:18px}}
 th,td{{padding:9px 11px;border-bottom:1px solid #26314f;text-align:left;font-size:13px;vertical-align:top}} th{{color:#8fa0c8;font-size:11px;text-transform:uppercase;letter-spacing:.06em}}
 .good{{color:#7ee2a8}} .bad{{color:#ff9b8a}} .muted{{color:#8fa0c8;font-size:12px}} tr.detail td{{border-bottom:1px solid #26314f;padding-top:0}} q{{color:#cfe0ff;font-family:ui-monospace,Menlo,monospace;font-size:12px}}
+{NAV_CSS}
 </style></head><body><div class="wrap">
-<p><a href="index.html">← Contract Guard</a></p><h1>Baseline single-shot reviewer — {b.get('passed_all_count')} / {b.get('findings')} findings pass the verifier</h1>
+{demo_nav("baseline")}
+<h1>Baseline single-shot reviewer — {b.get('passed_all_count')} / {b.get('findings')} findings pass the verifier</h1>
 <p class="lead">A typical reviewer prompt with no verbatim rule, no statute text, no verifier and no repair loop. Scored by the same verifier and judge: exact-quote rate {b.get('exact_quote_rate')}%, pass rate {b.get('pass_rate')}%, mean faithfulness {b.get('mean_faithfulness')}.</p>
 <table><thead><tr><th>Contract</th><th>Clause</th><th>Quote</th><th>Statute</th><th>Faith.</th><th>Issues</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 </div></body></html>"""
